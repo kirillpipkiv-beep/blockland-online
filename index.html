@@ -46,42 +46,396 @@ button{width:100%;padding:14px;border:0;border-radius:8px;margin-top:18px;backgr
 .slot{width:34px;height:36px;font-size:18px}
 #top{padding:7px}
 @media(max-width:380px){.slot{width:29px;height:34px}.pill{font-size:9px;padding:6px}#stickBase{left:12px;width:108px;height:108px}#stickKnob{left:29px;top:29px}}
-</style></head><body>
+
+.menu-card{max-width:560px;text-align:center;background:linear-gradient(180deg,#263d2bfa,#14231df5);border:3px solid #d5c79a;border-radius:4px;box-shadow:0 0 0 4px #172319,0 18px 70px #000b;padding:clamp(20px,5vw,34px)}
+.menu-card h1{font-size:clamp(48px,11vw,76px);text-shadow:4px 5px 0 #344b2b,7px 8px 0 #101810;letter-spacing:-3px}
+.menu-card .tag{color:#e8d99d;text-shadow:0 2px #172319}.menu-card .desc{color:#e0e6d5}
+.menu-card button{border:2px solid #f2e7c2;border-radius:3px;background:linear-gradient(#8dbb54,#5d8c35);color:#fff;text-shadow:0 2px #344b2b;box-shadow:0 4px 0 #344b2b,0 6px 12px #0006;letter-spacing:1px}
+.menu-card button:active{transform:translateY(3px);box-shadow:0 1px 0 #344b2b}
+.menu-foot{margin-top:22px;color:#c5d0b8;font-size:10px;letter-spacing:2px}.server-heading{margin:10px 0 16px;color:#e8d99d;font-weight:900;letter-spacing:2px}
+.menu-card .server-entry{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;background:linear-gradient(#526d43,#354b31);}
+.server-icon{font-size:28px}.server-info{display:flex;flex-direction:column;gap:3px;flex:1}.server-info b{font-size:15px}.server-info small{font-size:11px;color:#e0e6d5;font-weight:500}.server-signal{color:#a8ee76}.server-note{font-size:12px;margin-top:15px}.menu-card .secondary{background:linear-gradient(#7a8580,#515b57);max-width:220px;margin-top:16px}
+.menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu-actions button{margin-top:12px}
+.menu-panel{margin-top:14px;padding:14px;background:#0d171d99;border:1px solid #ffffff35;border-radius:6px;text-align:left}
+.menu-panel label{display:block;font-size:13px;margin:12px 0;color:#e5eddf}.menu-panel input[type=range]{width:100%;accent-color:#c4f58d}.menu-panel input[type=checkbox]{accent-color:#8dbb54;transform:scale(1.2);margin-right:8px}
+.skin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.skin-choice{margin:0!important;padding:10px 4px!important;background:#ffffff16!important;border:2px solid #ffffff35!important;font-size:12px!important}.skin-choice.selected{border-color:#c4f58d!important;background:#506b3c!important}.skin-preview{display:block;font-size:25px;margin-bottom:4px}
+
+#viewToggle{position:fixed;top:52px;left:10px;z-index:7;width:auto;min-height:36px;padding:6px 9px;margin:0;background:#17232bd9;color:#fff;border:1px solid #ffffff70;border-radius:3px;font-size:11px;pointer-events:auto}
+#inventoryBtn{display:none;position:fixed;right:10px;top:104px;z-index:7;width:auto;padding:8px 11px;margin:0;border:1px solid #ffffff70;border-radius:8px;background:#17232bd9;color:#fff;font-size:12px;pointer-events:auto}
+#inventoryPanel{position:fixed;inset:0;z-index:12;display:none;place-items:center;background:#07111bd9;padding:12px;pointer-events:auto}
+.inv-card{width:min(650px,100%);max-height:92vh;overflow:auto;background:#17251f;border:2px solid #d5c79a;padding:16px;border-radius:8px;box-shadow:0 12px 50px #000b}
+.inv-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.inv-head h2{margin:0;color:#e8d99d}.inv-close{width:auto;margin:0;padding:8px 12px}
+.inv-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.inv-tabs button,.recipe button{margin:0;padding:9px 5px;font-size:12px}
+.inv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.inv-item,.recipe{background:#ffffff12;border:1px solid #ffffff30;border-radius:6px;padding:9px;font-size:12px}.inv-item{display:flex;justify-content:space-between;gap:5px}.inv-item b{color:#c4f58d}.recipe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0}.recipe span{line-height:1.4}.recipe button{min-width:94px;width:auto}.inv-note{color:#c8d6c6;font-size:11px;line-height:1.45;margin:10px 0}
+
+/* BLOCKLAND Java-inspired in-game HUD */
+#top{padding:9px 12px;align-items:flex-start}
+.pill{background:rgba(12,12,12,.48);border:1px solid rgba(255,255,255,.18);border-radius:2px;padding:5px 8px;font-family:Arial,sans-serif;font-size:11px;text-shadow:1px 1px #000}
+#cross:before,#cross:after{background:#fff;box-shadow:0 0 2px #000,1px 1px 0 #000}
+#hotbar{bottom:9px;gap:3px;padding:4px;background:rgba(0,0,0,.62);border:2px solid #aaa;border-radius:2px;box-shadow:0 2px 0 #333, inset 0 0 0 1px #333}
+.slot{width:clamp(34px,8.5vw,46px);height:clamp(35px,8.5vw,46px);background:linear-gradient(135deg,#555,#292929);border:2px solid #777;border-radius:0;color:#fff;text-shadow:2px 2px #222;font-family:Arial,sans-serif}
+.slot.active{border:2px solid #fff;outline:2px solid #222;box-shadow:inset 0 0 0 1px #ddd}
+.slot small{font-size:10px;text-shadow:1px 1px #000}
+#survivalHud{position:absolute;left:50%;bottom:clamp(58px,14vw,76px);transform:translateX(-50%);width:min(440px,92vw);pointer-events:none;text-align:center}
+.hud-row{display:flex;justify-content:space-between;align-items:center;font-size:clamp(13px,3.3vw,19px);line-height:1;text-shadow:2px 2px #000;white-space:nowrap;letter-spacing:-2px}
+#healthIcons{color:#ed3434;-webkit-text-stroke:.5px #5a1010}#foodIcons{color:#d88936}
+.xp-track{height:6px;margin:5px 2px 0;background:#222;border:1px solid #111;box-shadow:0 1px 1px #fff8}
+.xp-track i{display:block;width:0%;height:100%;background:#80d51c}
+.xp-level{height:0;position:relative;top:-11px;color:#8cff35;font-weight:900;font-size:11px;text-shadow:1px 1px #000}
+#help{border-radius:2px;background:#111a;border:1px solid #aaa}
+#inventoryBtn{border-radius:2px;background:#373737;border:2px solid #aaa;box-shadow:inset 0 0 0 1px #222}
+@media(max-width:390px){#survivalHud{bottom:57px}.hud-row{font-size:12px}#hotbar{gap:2px;padding:3px}.slot{width:30px;height:32px;font-size:16px}}
+@media (orientation:landscape) and (max-height:520px){#survivalHud{bottom:48px}#hotbar{bottom:3px}.slot{width:34px;height:34px}}
+
+/* BLOCKLAND mobile usability update */
+button{min-height:44px;padding:11px 12px;border-radius:3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#mobile button{min-width:56px;min-height:56px;box-shadow:0 3px 0 #090d0f, inset 0 0 0 1px #ffffff30}
+#mobile button:active{transform:translateY(2px);filter:brightness(1.18)}
+#actionButtons{gap:10px;right:12px;bottom:108px}
+#actionButtons button{width:60px;height:60px}
+#actionButtons .wide{width:66px;height:66px}
+#stickBase{width:132px;height:132px;bottom:105px}
+#stickKnob{left:40px;top:40px;width:48px;height:48px}
+/* Slightly smaller Minecraft-style menus and dialogs */
+.menu-card{width:min(440px,calc(100% - 34px));max-height:86vh;overflow:auto;padding:clamp(14px,3.5vw,22px)}
+.menu-card h1{font-size:clamp(40px,9vw,62px);margin:9px 0}
+.menu-card button{min-height:42px;padding:9px 10px;margin-top:12px;font-size:13px}
+.menu-foot{margin-top:14px}
+.menu-panel{margin-top:10px;padding:10px}
+#inventoryPanel{padding:8px}
+.inv-card{width:min(540px,100%);max-height:84vh;padding:11px;background:#c6c6c6;color:#202020;border:3px solid #fff;border-right-color:#555;border-bottom-color:#555;border-radius:0;box-shadow:0 0 0 3px #222,0 12px 40px #000b}
+.inv-head h2{color:#303030;font-size:17px;text-shadow:1px 1px #fff}
+.inv-close{background:#777!important;color:#fff!important;border:2px solid #eee!important;border-right-color:#333!important;border-bottom-color:#333!important}
+.inv-tabs{gap:5px;margin:9px 0}
+.inv-tabs button,.recipe button{min-height:38px;margin:0;padding:7px 4px;background:#777!important;color:#fff!important;border:2px solid #eee!important;border-right-color:#333!important;border-bottom-color:#333!important;border-radius:0;font-size:11px}
+.inv-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding:6px;background:#8b8b8b;border:2px solid #555;border-top-color:#333;border-left-color:#333}
+.inv-item{min-width:0;min-height:48px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#707070;border:2px solid #eee;border-right-color:#333;border-bottom-color:#333;border-radius:0;color:#fff;text-align:center;font-size:10px;overflow-wrap:anywhere}
+.inv-item b{color:#fff;font-size:11px;text-shadow:1px 1px #222}
+.recipe{background:#aaa;border:2px solid #eee;border-right-color:#555;border-bottom-color:#555;border-radius:0;color:#222;padding:7px;margin:5px 0;font-size:11px}
+.recipe button{min-width:76px}
+.inv-note{color:#333;font-size:10px;margin:7px 0 0}
+#inventoryBtn{min-height:42px;padding:7px 10px;font-size:11px}
+/* Larger, easier-to-select hotbar */
+#hotbar{gap:4px;padding:5px;bottom:8px;max-width:96vw}
+.slot{width:clamp(39px,10vw,52px);height:clamp(40px,10vw,52px);font-size:22px;flex:0 1 auto;touch-action:manipulation}
+.slot small{font-size:10px}
+@media(max-width:390px){.slot{width:clamp(36px,9.3vw,42px);height:40px;font-size:19px}#hotbar{gap:3px;padding:4px}.inv-grid{gap:3px}.inv-item{min-height:43px;font-size:9px}}
+@media (orientation:landscape) and (max-height:520px){.menu-card{max-height:90vh;padding:10px 16px}.menu-card h1{font-size:38px}.menu-card button{margin-top:7px;padding:7px}.inv-card{max-height:88vh}#actionButtons{bottom:58px}#stickBase{bottom:58px}}
+
+
+/* Bedrock-inspired touch layout, compact 9-slot hotbar and scrollable recipes */
+#hotbar{gap:2px;padding:3px;bottom:7px;max-width:98vw;background:rgba(0,0,0,.68);}
+.slot{width:clamp(27px,7.2vw,38px);height:clamp(29px,7.5vw,40px);font-size:clamp(14px,4vw,19px);flex:0 1 38px;}
+.slot small{font-size:8px;right:2px;}
+#survivalHud{bottom:clamp(48px,11vw,62px);}
+/* Bedrock-style controls: movement pad on the left, action cluster on the right */
+#stickBase{left:18px;bottom:88px;width:116px;height:116px;background:#1a253b55;border:2px solid #ffffff88;box-shadow:0 2px 8px #0005;}
+#stickKnob{left:34px;top:34px;width:44px;height:44px;background:#dce7f0cc;border:2px solid #fff;}
+#actionButtons{right:14px;bottom:78px;width:150px;height:150px;display:grid;grid-template-columns:repeat(2,62px);grid-template-rows:repeat(2,62px);gap:8px;align-content:end;justify-content:end;pointer-events:none;}
+#actionButtons button{width:58px;height:58px;min-width:58px;min-height:58px;border-radius:50%;background:#26364dcc;border:2px solid #ffffffa0;box-shadow:0 3px 0 #1119,inset 0 0 0 1px #fff3;font-size:21px;}
+#actionButtons #jump{grid-column:2;grid-row:1;background:#496d9ddd;}
+#actionButtons #break{grid-column:1;grid-row:2;}
+#actionButtons #place{grid-column:2;grid-row:2;}
+#actionButtons #sprint{position:absolute;right:68px;bottom:136px;width:44px;height:44px;min-width:44px;min-height:44px;font-size:17px;}
+#actionButtons #rotateScreen{position:absolute;right:0;bottom:-50px;width:38px;height:38px;min-width:38px;min-height:38px;font-size:14px;}
+#inventoryPanel{touch-action:auto;}
+.inv-card{touch-action:auto;overscroll-behavior:contain;}
+#invContent{max-height:min(48vh,380px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+.craft-scroll{max-height:min(48vh,380px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-right:3px;}
+@media(max-width:390px){.slot{width:clamp(26px,7.1vw,30px);height:31px;font-size:14px}#hotbar{gap:1px;padding:2px}.slot small{font-size:7px}#stickBase{left:10px;bottom:78px;width:104px;height:104px}#stickKnob{left:29px;top:29px;width:42px;height:42px}#actionButtons{right:8px;bottom:70px;grid-template-columns:54px 54px;grid-template-rows:54px 54px;width:116px;height:116px;gap:6px}#actionButtons button{width:52px;height:52px;min-width:52px;min-height:52px}}
+@media(orientation:landscape) and (max-height:520px){#stickBase{bottom:56px;width:92px;height:92px}#stickKnob{left:24px;top:24px;width:40px;height:40px}#actionButtons{bottom:42px;transform:scale(.82);transform-origin:bottom right}#hotbar{bottom:2px}.slot{width:30px;height:30px}}
+
+
+
+#controlModePanel{display:none;position:fixed;inset:0;z-index:20;background:#0009;align-items:center;justify-content:center;padding:16px}
+#controlModeCard{width:min(440px,100%);background:#343a40;border:2px solid #777;box-shadow:0 8px 30px #000b;padding:18px;color:#fff;font-family:Arial,sans-serif}
+#controlModeCard h2{font-size:17px;text-align:center;letter-spacing:2px;margin:0 0 16px}
+.mode-option{display:flex;align-items:center;gap:12px;padding:12px 9px;margin:7px 0;background:#ffffff0b;border:1px solid #ffffff25;border-radius:3px;font-size:14px;line-height:1.35;cursor:pointer}
+.mode-option input{width:19px;height:19px;accent-color:#83c66a;flex:none}
+#selectControlMode{border-radius:2px;background:#579b42;color:#fff;border:2px solid #a6d58a;margin-top:12px}
+#dpad{display:none;position:absolute;left:18px;bottom:84px;width:132px;height:132px;pointer-events:none}
+#dpad button{position:absolute;width:42px;height:42px;border-radius:5px;background:#17232bd9;border:1px solid #ffffff90;font-size:20px;pointer-events:auto}
+#dpadUp{left:45px;top:0}#dpadLeft{left:0;top:45px}#dpadRight{right:0;top:45px}#dpadDown{left:45px;bottom:0}
+body.mode-dpad #stickBase{display:none!important}
+body.mode-dpad #dpad{display:block}
+body.mode-tap #actionButtons #break,body.mode-tap #actionButtons #place{display:none}
+@media(orientation:landscape) and (max-height:520px){#dpad{left:12px;bottom:54px;transform:scale(.82);transform-origin:bottom left}}
+
+
+#returnMenuBtn{display:none;position:fixed;left:8px;top:8px;z-index:90;pointer-events:auto;
+ width:76px;max-width:76px;padding:4px 5px;min-height:26px;min-width:0;border:1px solid #aaa;border-radius:4px;background:#303030;color:#fff;
+ font-weight:800;font-size:9px;line-height:1.1;white-space:nowrap;box-shadow:0 2px 6px #0008;touch-action:manipulation}
+body.game-running #returnMenuBtn{display:block}
+
+
+
+/* Fix: make the entire crafting recipe list vertically scrollable on phones */
+#inventoryPanel{overflow:hidden;padding:8px;touch-action:pan-y}
+#inventoryPanel .inv-card{
+  display:flex!important;flex-direction:column!important;
+  height:min(88dvh,760px)!important;max-height:88dvh!important;
+  min-height:0!important;overflow:hidden!important;
+}
+#inventoryPanel .inv-head,#inventoryPanel .inv-tabs,#inventoryPanel .inv-note{
+  flex:0 0 auto;
+}
+#inventoryPanel #invContent{
+  flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+}
+#inventoryPanel .craft-scroll{
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  touch-action:pan-y!important;
+}
+#inventoryPanel .recipe{flex:0 0 auto}
+@media(max-height:500px){
+  #inventoryPanel .inv-card{height:88dvh!important;max-height:88dvh!important}
+}
+
+
+/* Inventory: allow simultaneous multi-touch taps and vertical scrolling. */
+#inventoryPanel, #inventoryPanel * { -webkit-user-select:none; user-select:none; }
+#inventoryPanel { pointer-events:auto!important; touch-action:pan-y!important; }
+#inventoryPanel .inv-card,
+#inventoryPanel #invContent {
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#inventoryPanel .inv-tabs button,
+#inventoryPanel .recipe button,
+#inventoryPanel .inv-close,
+#inventoryPanel [data-equip] {
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#inventoryPanel .inv-tabs,
+#inventoryPanel .recipe { pointer-events:auto; }
+
+</style>
+<style id="landscape-required-style">
+#rotateDevice{display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#142b40,#07111b);color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:system-ui,Arial}
+#rotateDevice .rotate-card{max-width:320px}
+#rotateDevice .phone-icon{font-size:64px;display:inline-block;animation:turnPhone 1.8s ease-in-out infinite alternate}
+#rotateDevice h2{margin:12px 0;font-size:23px}#rotateDevice p{color:#d3e1d4;line-height:1.5;margin:8px 0}
+@keyframes turnPhone{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rotateDevice{display:flex}}
+</style>
+<style id="compact-ui-adjustments">
+
+/* Compact survival HUD, smaller inventory window, scrollable recipes, lower sprint button */
+#survivalHud{width:min(330px,78vw)!important;bottom:clamp(54px,12vw,68px)!important}
+.hud-row{font-size:clamp(10px,2.5vw,14px)!important;letter-spacing:-1.5px!important}
+#healthIcons,#foodIcons{font-size:.78em!important;line-height:.9!important}
+.xp-track{height:4px!important;margin-top:3px!important}
+.xp-level{font-size:9px!important;top:-9px!important}
+
+#inventoryPanel{
+  padding:7px!important;
+  overflow:hidden!important;
+  align-items:center!important;
+  justify-items:center!important;
+  touch-action:pan-y!important;
+}
+#inventoryPanel .inv-card{
+  width:min(520px,90vw)!important;
+  height:min(76dvh,620px)!important;
+  max-height:76dvh!important;
+  min-height:0!important;
+  padding:10px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  box-sizing:border-box!important;
+}
+#inventoryPanel .inv-head h2{font-size:18px!important}
+#inventoryPanel .inv-head{flex:0 0 auto!important}
+#inventoryPanel .inv-tabs{flex:0 0 auto!important;margin:6px 0!important;gap:4px!important}
+#inventoryPanel .inv-tabs button{padding:7px 4px!important;font-size:11px!important;min-height:36px!important}
+#inventoryPanel #invContent{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  padding:2px 4px 12px 0!important;
+}
+#inventoryPanel .craft-scroll{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  touch-action:pan-y!important;
+}
+#inventoryPanel .recipe{margin:5px 0!important;padding:7px!important}
+#inventoryPanel .inv-grid{gap:5px!important}
+#inventoryPanel .inv-item{padding:6px!important}
+#actionButtons #sprint{
+  bottom:90px!important;
+  right:68px!important;
+}
+@media(max-height:500px){
+  #survivalHud{bottom:42px!important}
+  #inventoryPanel .inv-card{height:82dvh!important;max-height:82dvh!important}
+  #actionButtons #sprint{bottom:66px!important}
+}
+
+</style>
+</head><body>
 <canvas id="world"></canvas>
 <div id="onlineStatus">● Не подключено</div>
 <div id="chat"><div id="chatLog"></div><form id="chatForm"><input id="chatInput" maxlength="180" placeholder="Сообщение..." autocomplete="off"><button type="submit">➤</button></form></div>
+<div id="rotateDevice"><div class="rotate-card"><div class="phone-icon">📱</div><h2>Поверни телефон</h2><p>Для игры в BLOCKLAND нужно расположить телефон горизонтально.</p><p>Поверни устройство боком — игра откроется автоматически.</p></div></div>
 <div id="hud">
  <div id="top"><div class="pill">🌿 <b>BLOCKLAND</b> <span id="coords">X 0 · Z 0</span></div><div class="pill">🪵 Блоки: <b id="blocks">12</b> · ☀️ День</div></div>
- <div id="cross"></div><div id="help"><b>УПРАВЛЕНИЕ</b><br>W A S D — ходить<br>Мышь — осматриваться<br>ЛКМ — сломать блок<br>ПКМ — поставить блок<br>1–5 — выбрать блок<br>Space — прыжок · Esc — меню</div>
- <div id="hotbar">
-  <div class="slot active" data-i="0">🟩<small>1</small></div><div class="slot" data-i="1">🟫<small>2</small></div><div class="slot" data-i="2">🪨<small>3</small></div><div class="slot" data-i="3">🪵<small>4</small></div><div class="slot" data-i="4">🟨<small>5</small></div>
- </div><div id="centerMsg"></div>
+ <button id="viewToggle" type="button">👁 3-е лицо</button><div id="cross"></div><div id="help"><b>УПРАВЛЕНИЕ</b><br>W A S D — ходить<br>Мышь — осматриваться<br>ЛКМ — сломать блок<br>ПКМ — поставить блок<br>1–5 — выбрать блок<br>Space — прыжок · Esc — меню</div>
+ <div id="survivalHud"><div class="hud-row"><span id="healthIcons">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</span><span id="foodIcons">🍗 🍗 🍗 🍗 🍗 🍗 🍗 🍗 🍗 🍗</span></div><div class="xp-track"><i></i></div><div class="xp-level">0</div></div>
+ <div id="hotbar"><div class="slot active" data-i="0"><small>1</small></div><div class="slot" data-i="1"><small>2</small></div><div class="slot" data-i="2"><small>3</small></div><div class="slot" data-i="3"><small>4</small></div><div class="slot" data-i="4"><small>5</small></div><div class="slot" data-i="5"><small>6</small></div><div class="slot" data-i="6"><small>7</small></div><div class="slot" data-i="7"><small>8</small></div><div class="slot" data-i="8"><small>9</small></div> </div><div id="centerMsg"></div>
 </div>
 <div id="mobile">
  <div id="stickBase"><div id="stickKnob"></div></div>
  <div id="lookHint">ПРОВЕДИ ПАЛЬЦЕМ — ОСМОТР</div>
- <div id="actionButtons"><button id="jump">⬆</button><button id="break">⛏</button><button id="place">＋</button><button id="sprint" class="wide">🏃</button><button id="rotateScreen" title="Повернуть экран">🔄</button></div>
+ <div id="dpad"><button id="dpadUp">▲</button><button id="dpadLeft">◀</button><button id="dpadRight">▶</button><button id="dpadDown">▼</button></div>
+ <div id="actionButtons"><button id="jump">⬆</button><button id="attack">⚔️</button><button id="break">⛏</button><button id="place">＋</button><button id="sprint" class="wide">🏃</button><button id="rotateScreen" title="Повернуть экран">🔄</button></div>
 </div>
-<div id="overlay"><div class="card">
- <div class="tag">ВОТ ТВОЙ МИР · ПРОТОТИП 01</div><h1>BLOCK<span>LAND</span></h1>
- <div class="desc">Исследуй бесконечно расширяющийся блочный мир от первого лица. Гуляй по лесам и холмам, ломай блоки и строй свои сооружения. Это первая играбельная версия — мир создаётся процедурно прямо в браузере.</div>
- <div class="keys"><div class="key"><b>W A S D</b> — движение</div><div class="key"><b>Мышь</b> — поворот камеры</div><div class="key"><b>ЛКМ / ПКМ</b> — ломать / строить</div><div class="key"><b>Space</b> — прыгать</div></div>
- <input id="serverUrl" aria-label="Адрес сервера" value="ws://localhost:3000/ws" placeholder="Адрес WebSocket сервера"><div class="desc" style="font-size:11px;margin-top:6px">Для публичной игры укажи адрес развёрнутого сервера. Если страница открыта с сервера BLOCKLAND, адрес подставится автоматически.</div><button id="start">ВОЙТИ В МИР</button>
+<button id="inventoryBtn">🎒 ИНВЕНТАРЬ</button>
+ <button id="returnMenuBtn" type="button">☰ МЕНЮ</button>
+<div id="inventoryPanel"><div class="inv-card"><div class="inv-head"><h2>🎒 ИНВЕНТАРЬ И КРАФТ</h2><button class="inv-close" id="closeInventory">✕</button></div><div class="inv-tabs"><button data-tab="items">РЕСУРСЫ</button><button data-tab="craft">КРАФТ</button><button data-tab="gear">ЭКИПИРОВКА</button></div><div id="invContent"></div><p class="inv-note">Инвентарь и рецепты пока хранятся на этом устройстве. Серверная синхронизация предметов между игроками ещё не реализована.</p></div></div>
+<div id="overlay"><div class="card menu-card">
+ <div class="tag">ТВОЙ БЛОЧНЫЙ МИР</div><h1>BLOCK<span>LAND</span></h1>
+ <div id="mainMenu">
+  <div class="desc">Строй, исследуй и играй вместе с другими.</div>
+  <button id="openMultiplayer">МУЛЬТИПЛЕЕР</button>
+  <div class="menu-actions"><button id="openSkins">СКИНЫ</button><button id="openSettings">НАСТРОЙКИ</button></div>
+  <div class="menu-foot">ВЕРСИЯ ONLINE · ПУБЛИЧНЫЙ МИР</div>
+ </div>
+ <div id="multiplayerMenu" style="display:none">
+  <div class="server-heading">СЕТЕВАЯ ИГРА</div>
+  <label for="playerNick" style="display:block;text-align:left;margin:10px 0 5px;color:#e8d99d">ТВОЙ НИК</label>
+  <input id="playerNick" maxlength="16" autocomplete="nickname" placeholder="Введи ник" style="width:100%;padding:12px;border:2px solid #d5c79a;border-radius:4px;background:#17251b;color:white;font-size:16px;margin-bottom:8px">
+  <button id="start" class="server-entry"><span class="server-icon">▦</span><span class="server-info"><b>Блоклайн</b><small>Публичный сервер BLOCKLAND</small></span><span class="server-signal">●</span></button>
+  <div class="desc server-note">Нажми на сервер, чтобы подключиться.</div>
+  <button id="backToMenu" class="secondary">НАЗАД</button>
+ </div>
+ <div id="skinsMenu" style="display:none">
+  <div class="server-heading">ВЫБЕРИ СКИН</div>
+  <div class="desc">Выбранный внешний вид руки сохраняется на этом устройстве.</div>
+  <div class="skin-grid">
+   <button class="skin-choice" data-skin="classic"><span class="skin-preview">🧑🏻</span>Классика</button>
+   <button class="skin-choice" data-skin="light"><span class="skin-preview">🧑🏼</span>Светлый</button>
+   <button class="skin-choice" data-skin="dark"><span class="skin-preview">🧑🏽</span>Смуглый</button>
+   <button class="skin-choice" data-skin="forest"><span class="skin-preview">🧑🏻‍🌾</span>Лесной</button>
+   <button class="skin-choice" data-skin="gold"><span class="skin-preview">🧑🏼‍🚀</span>Золотой</button>
+   <button class="skin-choice" data-skin="robot"><span class="skin-preview">🤖</span>Робот</button>
+  </div>
+  <button id="backFromSkins" class="secondary">НАЗАД</button>
+ </div>
+ <div id="settingsMenu" style="display:none">
+  <div class="server-heading">НАСТРОЙКИ</div>
+  <div class="menu-panel">
+   <label>Чувствительность обзора: <b id="sensitivityValue">100%</b><input id="sensitivity" type="range" min="40" max="180" value="100"></label>
+   <label><input id="showCoords" type="checkbox" checked> Показывать координаты</label>
+   <label><input id="showCrosshair" type="checkbox" checked> Показывать прицел</label>
+  </div>
+  <button id="backFromSettings" class="secondary">НАЗАД</button>
+ </div>
+ <input id="serverUrl" aria-label="Адрес сервера" value="" style="display:none">
 </div></div>
+<div id="controlModePanel"><div id="controlModeCard"><h2>CONTROL MODE</h2>
+<label class="mode-option"><input type="radio" name="controlMode" value="tap"><span>Joystick &amp; tap to interact</span></label>
+<label class="mode-option"><input type="radio" name="controlMode" value="dpad"><span>D-Pad &amp; tap to interact</span></label>
+<label class="mode-option"><input type="radio" name="controlMode" value="aim" checked><span>Joystick &amp; aim crosshair</span></label>
+<button id="selectControlMode">SELECT</button></div></div>
 <script>
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d',{alpha:false});
 let W=innerWidth,H=innerHeight, running=false, locked=false, yaw=0,pitch=0,px=0,pz=0,py=4.65,vy=0,onGround=true,selected=0,blockCount=12,score=0;
+let worldClock=0,mobSpawnTimer=0,mobs=[],mobId=0;
+let playerName=localStorage.getItem('blocklandPlayerNick')||'';
+let cameraMode=localStorage.getItem('blocklandCameraMode')||'third';
 const types=[
  {name:'трава',top:'#70b947',side:'#805037',emoji:'🟩'},
  {name:'земля',top:'#98613b',side:'#74452d',emoji:'🟫'},
  {name:'камень',top:'#a0a5a7',side:'#737a7e',emoji:'🪨'},
  {name:'дерево',top:'#c09155',side:'#704525',emoji:'🪵'},
- {name:'песок',top:'#e7d28a',side:'#c0aa6a',emoji:'🟨'}
+ {name:'песок',top:'#e7d28a',side:'#c0aa6a',emoji:'🟨'},
+ {name:'кирпич',top:'#bd6650',side:'#854437',emoji:'🧱'},
+ {name:'доски',top:'#d5a45e',side:'#a8793e',emoji:'🪚'},
+ {name:'стекло',top:'#a8e7ed',side:'#6baeb8',emoji:'🪟'},
+ {name:'золотой блок',top:'#f5cf48',side:'#b78a20',emoji:'🟨'},
+ {name:'обсидиан',top:'#51436e',side:'#302842',emoji:'🟪'},
+ {name:'угольная руда',top:'#44484b',side:'#292d30',emoji:'⚫'},
+ {name:'железная руда',top:'#b87955',side:'#80513e',emoji:'🟤'},
+ {name:'золотая руда',top:'#e5bd42',side:'#98751e',emoji:'🟡'},
+ {name:'алмазная руда',top:'#59d9d4',side:'#258e91',emoji:'💎'},
+ {name:'бедrock',top:'#34343b',side:'#202027',emoji:'⬛'}
 ];
 const world=new Map();const key=(x,y,z)=>`${x},${y},${z}`;
+const skinPalette={classic:['#b97853','#d4936d'],light:['#e4b58d','#f2c9a7'],dark:['#75452f','#996044'],forest:['#b97853','#d4936d'],gold:['#d9aa62','#f0c77e'],robot:['#899da8','#c5d3dc']};
+let currentSkin=localStorage.getItem('blocklandSkin')||'classic',lookSensitivity=Number(localStorage.getItem('blocklandSensitivity')||100)/100;
 let socket=null, onlineId=null, remotePlayers=new Map(), lastNetSend=0;
 const statusEl=document.getElementById('onlineStatus'),chatEl=document.getElementById('chat'),chatLog=document.getElementById('chatLog');
+const itemDefs={wood:{n:'Древесина',e:'🪵'},stone:{n:'Камень',e:'🪨'},sand:{n:'Песок',e:'🟨'},brick:{n:'Кирпич',e:'🧱'},plank:{n:'Доски',e:'🪚'},glass:{n:'Стекло',e:'🪟'},gold:{n:'Золото',e:'🪙'},obsidian:{n:'Обсидиан',e:'🟪'},coal:{n:'Уголь',e:'⚫'},ironOre:{n:'Железная руда',e:'🟤'},goldOre:{n:'Золотая руда',e:'🟡'},diamond:{n:'Алмаз',e:'💎'},stick:{n:'Палка',e:'🥢'},pickaxe:{n:'Каменная кирка',e:'⛏️'},sword:{n:'Каменный меч',e:'⚔️'},bow:{n:'Лук',e:'🏹'},helmet:{n:'Шлем',e:'🪖'},chest:{n:'Нагрудник',e:'🥋'},boots:{n:'Ботинки',e:'🥾'}};
+let inventory=JSON.parse(localStorage.getItem('blocklandInventory')||'null')||{wood:4,stone:6,sand:3,brick:0,plank:0,glass:0,gold:0,obsidian:0,coal:0,ironOre:0,goldOre:0,diamond:0,stick:0,pickaxe:0,sword:0,bow:0,helmet:0,chest:0,boots:0};
+// Панель быстрого доступа начинается пустой при каждом новом входе в игру.
+const hotbarSlots=Array(9).fill(null);
+const placeableItems={wood:3,stone:2,sand:4,brick:5,plank:6,glass:7,gold:8,obsidian:9};
+function drawHotbar(){
+ document.querySelectorAll('#hotbar .slot').forEach((el,i)=>{
+  const id=hotbarSlots[i],def=id?itemDefs[id]:null;
+  el.innerHTML=(def?def.e:'')+'<small>'+(i+1)+'</small>';
+  el.classList.toggle('active',i===selected);
+  el.title=def?def.n:'Пустой слот';
+ });
+}
+function toggleHotbarItem(id){
+ if(!(id in placeableItems)){message('ЭТОТ ПРЕДМЕТ НЕЛЬЗЯ ПОСТАВИТЬ');return}
+ const existing=hotbarSlots.indexOf(id);
+ if(existing!==-1){hotbarSlots[existing]=null;drawHotbar();renderInventory('items');message('УБРАНО ИЗ ХОТ-БАРА');return}
+ if((inventory[id]||0)<=0){message('НЕТ ЭТОГО ПРЕДМЕТА');return}
+ const empty=hotbarSlots.indexOf(null);
+ if(empty===-1){message('ХОТ-БАР ЗАПОЛНЕН');return}
+ hotbarSlots[empty]=id;drawHotbar();renderInventory('items');message('ДОБАВЛЕНО В ХОТ-БАР');
+}
+
+let equipped={tool:'hand',weapon:'none',armor:[]};
+function saveInventory(){localStorage.setItem('blocklandInventory',JSON.stringify(inventory))}
+function addItem(id,n=1){inventory[id]=(inventory[id]||0)+n;saveInventory();renderInventory()}
+function spend(cost){for(const [id,n] of Object.entries(cost))if((inventory[id]||0)<n)return false;for(const [id,n] of Object.entries(cost))inventory[id]-=n;saveInventory();return true}
+const recipes=[
+ {id:'plank',name:'Доски ×4',emoji:'🪚',cost:{wood:1},out:{plank:4}},
+ {id:'stick',name:'Палки ×4',emoji:'🥢',cost:{plank:2},out:{stick:4}},
+ {id:'brick',name:'Кирпич ×2',emoji:'🧱',cost:{stone:2,sand:1},out:{brick:2}},
+ {id:'glass',name:'Стекло ×2',emoji:'🪟',cost:{sand:3},out:{glass:2}},
+ {id:'gold',name:'Золотой блок',emoji:'🪙',cost:{stone:2,wood:2},out:{gold:1}},
+ {id:'obsidian',name:'Обсидиан',emoji:'🟪',cost:{stone:4,gold:1},out:{obsidian:1}},
+ {id:'pickaxe',name:'Каменная кирка',emoji:'⛏️',cost:{stone:3,stick:2},out:{pickaxe:1}},
+ {id:'sword',name:'Каменный меч',emoji:'⚔️',cost:{stone:2,stick:1},out:{sword:1}},
+ {id:'bow',name:'Лук',emoji:'🏹',cost:{wood:3,stick:2},out:{bow:1}},
+ {id:'helmet',name:'Шлем',emoji:'🪖',cost:{stone:5},out:{helmet:1}},
+ {id:'chest',name:'Нагрудник',emoji:'🥋',cost:{stone:8},out:{chest:1}},
+ {id:'boots',name:'Ботинки',emoji:'🥾',cost:{stone:4},out:{boots:1}}
+];
+function renderInventory(tab='items'){
+ const host=document.getElementById('invContent');if(!host)return;
+ if(tab==='items'){host.innerHTML='<div class="inv-grid">'+Object.entries(itemDefs).map(([id,it])=>{const canPlace=id in placeableItems,added=hotbarSlots.includes(id);return `<div class="inv-item" ${canPlace?`data-hotitem="${id}" role="button" tabindex="0" style="cursor:pointer;border:2px solid ${added?'#9bd66b':'#ffffff35'}"`:''}><span>${it.e} ${it.n}</span><b>×${inventory[id]||0}${canPlace?(added?' · В хот-баре':' · Нажми, чтобы добавить'):''}</b></div>`}).join('')+'</div>';host.querySelectorAll('[data-hotitem]').forEach(el=>{const act=()=>toggleHotbarItem(el.dataset.hotitem);el.onclick=act;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});return}
+ if(tab==='craft'){host.innerHTML='<div class="craft-scroll">'+recipes.map(r=>`<div class="recipe"><span>${r.emoji} <b>${r.name}</b><br><small>Нужно: ${Object.entries(r.cost).map(([id,n])=>`${itemDefs[id].n} ×${n}`).join(', ')}</small></span><button data-craft="${r.id}">Создать</button></div>`).join('')+'</div>';host.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const r=recipes.find(x=>x.id===b.dataset.craft);if(!spend(r.cost)){message('НЕ ХВАТАЕТ РЕСУРСОВ');return}Object.entries(r.out).forEach(([id,n])=>inventory[id]=(inventory[id]||0)+n);saveInventory();renderInventory('craft');message('ПРЕДМЕТ СОЗДАН')});return}
+ host.innerHTML=`<div class="inv-grid">${[['tool','pickaxe','⛏️ Кирка'],['weapon','sword','⚔️ Меч'],['armor','helmet','🪖 Шлем'],['armor','chest','🥋 Нагрудник'],['armor','boots','🥾 Ботинки']].map(([slot,id,label])=>`<div class="inv-item"><span>${label}<br><small>${inventory[id]||0} шт.</small></span><button data-equip="${id}" style="width:auto;margin:0;padding:7px">${slot==='armor'?'Надеть':'Взять'}</button></div>`).join('')}</div><p>Инструмент: ${equipped.tool==='pickaxe'?'Каменная кирка':'Рука'} · Оружие: ${equipped.weapon==='sword'?'Каменный меч':'нет'} · Броня: ${equipped.armor.map(x=>itemDefs[x].n).join(', ')||'нет'}</p>`;
+ host.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{const id=b.dataset.equip;if(!(inventory[id]>0)){message('СНАЧАЛА СОЗДАЙ ПРЕДМЕТ');return}if(id==='pickaxe')equipped.tool=id;else if(id==='sword')equipped.weapon=id;else if(!equipped.armor.includes(id))equipped.armor.push(id);renderInventory('gear');message('ЭКИПИРОВКА ОБНОВЛЕНА')});
+}
+document.querySelectorAll('.inv-tabs button').forEach(b=>b.onclick=()=>renderInventory(b.dataset.tab));
+document.getElementById('inventoryBtn').onclick=()=>{renderInventory('items');document.getElementById('inventoryPanel').style.display='grid'};
+document.getElementById('closeInventory').onclick=()=>document.getElementById('inventoryPanel').style.display='none';
+drawHotbar();
+
 function setNetStatus(text){statusEl.textContent=text}
 function addChat(name,text){const row=document.createElement('div');row.textContent=`${name}: ${text}`;chatLog.appendChild(row);while(chatLog.children.length>40)chatLog.firstChild.remove();chatLog.scrollTop=chatLog.scrollHeight}
 function sendNet(data){if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify(data))}
@@ -91,7 +445,7 @@ function connectOnline(){
  if(!url){setNetStatus('● Укажи адрес сервера');return}
  try{socket=new WebSocket(url)}catch(e){setNetStatus('● Ошибка адреса сервера');return}
  setNetStatus('● Подключение...');
- socket.addEventListener('open',()=>{setNetStatus('● Подключено');chatEl.style.display='block';sendNet({type:'join',name:'Игрок'});});
+ socket.addEventListener('open',()=>{setNetStatus('● Подключено');chatEl.style.display='block';sendNet({type:'join',name:playerName||'Игрок'});});
  socket.addEventListener('message',ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}
   if(m.type==='welcome'){onlineId=m.id;world.clear();for(const [k,v] of (m.blocks||[]))world.set(k,v);remotePlayers.clear();for(const pl of (m.players||[]))if(pl.id!==onlineId)remotePlayers.set(pl.id,pl);}
   else if(m.type==='playerJoin'){if(m.player.id!==onlineId){remotePlayers.set(m.player.id,m.player);addChat('Сервер',`${m.player.name} присоединился`)}}
@@ -106,29 +460,46 @@ function connectOnline(){
 }
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput'),text=input.value.trim();if(text){sendNet({type:'chat',text});input.value=''}});
 document.getElementById('chatInput').addEventListener('keydown',e=>e.stopPropagation());
+const WORLD_MIN_Y=-30,WORLD_MAX_Y=40;
 function hash(x,z){let n=Math.sin(x*127.1+z*311.7)*43758.5453;return n-Math.floor(n)}
-function heightAt(x,z){return Math.max(2,Math.floor(2+Math.sin(x*.19)*1.3+Math.cos(z*.17)*1.1+Math.sin((x+z)*.11)*1.3))}
+function hash3(x,y,z){let n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n)}
+function heightAt(x,z){return Math.max(4,Math.min(16,Math.floor(9+Math.sin(x*.085)*3.2+Math.cos(z*.073)*2.8+Math.sin((x+z)*.052)*2.2)))}
 function get(x,y,z){
  let k=key(x,y,z);if(world.has(k))return world.get(k);
- if(y<0)return null;
- // Procedural trees are real voxels, not decoration: they can be collided with,
- // targeted, broken and replaced just like terrain blocks.
- // Check trunks first so neighboring foliage never overwrites a log voxel.
- for(let ox=x-1;ox<=x+1;ox++)for(let oz=z-1;oz<=z+1;oz++){
-   if(x===ox&&z===oz&&hash(ox*7,oz*9)>.94){const th=heightAt(ox,oz);if(y>=th+1&&y<=th+3)return 3;}
- }
- for(let ox=x-1;ox<=x+1;ox++)for(let oz=z-1;oz<=z+1;oz++){
-   if(hash(ox*7,oz*9)>.94){const th=heightAt(ox,oz);if(y>=th+3&&y<=th+4&&hash(x+y,z)>.16)return 0;}
+ if(y<WORLD_MIN_Y||y>WORLD_MAX_Y)return null;
+ if(y===WORLD_MIN_Y)return 14;
+ // Trees only occupy a few blocks above the surface; skip their costly
+ // neighborhood checks for underground blocks.
+ const surface=heightAt(x,z);
+ if(y>=surface+1&&y<=surface+4){
+   for(let ox=x-1;ox<=x+1;ox++)for(let oz=z-1;oz<=z+1;oz++){
+     if(x===ox&&z===oz&&hash(ox*7,oz*9)>.94&&y<=surface+3)return 3;
+   }
+   for(let ox=x-1;ox<=x+1;ox++)for(let oz=z-1;oz<=z+1;oz++){
+     if(hash(ox*7,oz*9)>.94){const th=heightAt(ox,oz);if(y>=th+3&&y<=th+4&&hash(x+y,z)>.16)return 0;}
+   }
  }
  const h=heightAt(x,z);if(y>h)return null;
- return y===h?0:(y>=h-2?1:2);
+ if(y===h)return 0;
+ if(y>=h-3)return 1;
+ // Руды встречаются жилами внутри камня; чем глубже, тем ценнее руда.
+ const vein=hash3(Math.floor(x/3),Math.floor(y/2),Math.floor(z/3));
+ const local=hash3(x,y,z);
+ if(y<=-20&&vein>.965&&local>.38)return 13;
+ if(y<=-10&&vein>.955&&local>.30)return 12;
+ if(y<=0&&vein>.935&&local>.22)return 11;
+ if(vein>.91&&local>.18)return 10;
+ return 2;
 }
 function setBlock(x,y,z,t){world.set(key(x,y,z),t)}
 function solid(x,y,z){return get(x,y,z)!==null}
-function resize(){const quality=Math.min(devicePixelRatio,1.35);W=canvas.width=Math.floor(innerWidth*quality);H=canvas.height=Math.floor(innerHeight*quality);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.imageSmoothingEnabled=false}
+function resize(){const quality=Math.min(devicePixelRatio,1.0);W=canvas.width=Math.floor(innerWidth*quality);H=canvas.height=Math.floor(innerHeight*quality);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.imageSmoothingEnabled=false}
 addEventListener('resize',resize);resize();
 function cameraPoint(wx,wy,wz){
- const dx=wx-px,dy=wy-py,dz=wz-pz;
+ // Switchable first-/third-person camera.
+ const distance=cameraMode==='third'?4.5:0;
+ const camX=px+Math.sin(yaw)*distance, camY=py+(cameraMode==='third'?1.15:-.12), camZ=pz-Math.cos(yaw)*distance;
+ const dx=wx-camX,dy=wy-camY,dz=wz-camZ;
  const sn=Math.sin(yaw),cs=Math.cos(yaw);
  const rx=dx*cs+dz*sn, rz=-dx*sn+dz*cs;
  const cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -192,7 +563,12 @@ function getTexture(t){
   ['#b27a4b','#70452e','#a66c42','#875332','#9b613a'],
   ['#c2c7c8','#858d91','#686f73','#d4d7d7','#9ba1a4'],
   ['#d2a266','#5b381f','#8c5a30','#e0b778','#9a6738'],
-  ['#f5e3a2','#c6b36f','#d8c27d','#fff0b5','#dfc57d']
+  ['#f5e3a2','#c6b36f','#d8c27d','#fff0b5','#dfc57d'],
+  ['#777b7e','#25292c','#101214','#55595c','#34383b'],
+  ['#bd8b70','#76503f','#d2a187','#6e4939','#a76f55'],
+  ['#f2d45d','#9e7824','#ffed8a','#c79b31','#82621c'],
+  ['#8df5ee','#238e91','#d5fffa','#42c1bc','#176d75'],
+  ['#34343b','#202027','#484852','#17171d','#292932']
  ];
  const colors=palettes[t]||palettes[0];
  c.fillStyle=colors[0];c.fillRect(0,0,32,32);
@@ -253,39 +629,63 @@ function texturedFace(poly,base,x,y,z,t,faceId){
  ctx.restore();
 }
 function shade(hex,amt){let n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return `rgb(${r},${g},${b})`}
-function drawSky(){let gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#69b8f5');gr.addColorStop(.55,'#b7e5ff');gr.addColorStop(1,'#d7f0ff');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
- // sun
- ctx.fillStyle='#fff4ae';ctx.beginPath();ctx.arc(W*.78,H*.17,H*.035,0,Math.PI*2);ctx.fill();
- // clouds
- for(let i=0;i<8;i++){let x=((i*193-yaw*28)% (W+180)+W+180)%(W+180)-90,y=H*(.12+(i%3)*.07);ctx.fillStyle='#ffffffb8';ctx.fillRect(x,y,70,15);ctx.fillRect(x+15,y-12,32,28);ctx.fillRect(x+45,y-5,35,20)}
+function isNight(){return (worldClock%180)>=90}
+function drawSky(){
+ const night=isNight(),gr=ctx.createLinearGradient(0,0,0,H);
+ if(night){gr.addColorStop(0,'#071329');gr.addColorStop(.58,'#172a43');gr.addColorStop(1,'#34465a')}
+ else{gr.addColorStop(0,'#69b8f5');gr.addColorStop(.55,'#b7e5ff');gr.addColorStop(1,'#d7f0ff')}
+ ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+ if(night){ctx.fillStyle='#f4f1d0';ctx.beginPath();ctx.arc(W*.78,H*.17,H*.027,0,Math.PI*2);ctx.fill();for(let i=0;i<45;i++){let x=(i*197+31)%W,y=(i*83+17)%(H*.42);ctx.fillStyle=i%3?'#ffffffaa':'#fff4bf';ctx.fillRect(x,y,2,2)}}
+ else{ctx.fillStyle='#fff4ae';ctx.beginPath();ctx.arc(W*.78,H*.17,H*.035,0,Math.PI*2);ctx.fill();for(let i=0;i<8;i++){let x=((i*193-yaw*28)%(W+180)+W+180)%(W+180)-90,y=H*(.12+(i%3)*.07);ctx.fillStyle='#ffffffb8';ctx.fillRect(x,y,70,15);ctx.fillRect(x+15,y-12,32,28);ctx.fillRect(x+45,y-5,35,20)}}
 }
+function spawnMob(type,x,z){const ground=heightAt(x,z);mobs.push({id:++mobId,type,hp:type==='zombie'?4:3,x:x+.5,z:z+.5,y:ground+1,dir:Math.random()*Math.PI*2,turn:1+Math.random()*3,step:0})}
+function updateMobs(dt){
+ worldClock+=dt;mobSpawnTimer-=dt;
+ if(mobSpawnTimer<=0&&mobs.length<12){mobSpawnTimer=3.5;const a=Math.random()*Math.PI*2,r=7+Math.random()*9,x=Math.floor(px+Math.cos(a)*r),z=Math.floor(pz+Math.sin(a)*r);if(isNight())spawnMob('zombie',x,z);else spawnMob(['sheep','pig','cow'][Math.floor(Math.random()*3)],x,z)}
+ for(const m of mobs){m.step-=dt;if(m.step<=0){m.step=1+Math.random()*2;m.dir=Math.random()*Math.PI*2}
+  let dx=Math.cos(m.dir),dz=Math.sin(m.dir),speed=.55;
+  if(m.type==='zombie'&&isNight()){dx=px-m.x;dz=pz-m.z;const len=Math.hypot(dx,dz)||1;dx/=len;dz/=len;speed=.85}
+  const nx=m.x+dx*speed*dt,nz=m.z+dz*speed*dt;if(Math.abs(nx-px)<24&&Math.abs(nz-pz)<24){m.x=nx;m.z=nz;m.y=heightAt(Math.floor(nx),Math.floor(nz))+1}
+ }
+ mobs=mobs.filter(m=>Math.hypot(m.x-px,m.z-pz)<28);
+}
+function drawMob(m){const p=cameraPoint(m.x,m.y+.65,m.z);if(p.z<.2||p.z>27)return;const q=projectCamera(p),scale=H*.75/p.z,w=scale*(m.type==='cow'?0.55:.4),h=scale*.72;
+ const colors={sheep:'#e8e5d9',pig:'#e99b9b',cow:'#eee9dc',zombie:'#4f9b55'};ctx.save();ctx.fillStyle=colors[m.type]||'#fff';ctx.fillRect(q.x-w/2,q.y-h*.55,w,h*.62);
+ ctx.fillStyle=m.type==='zombie'?'#69b96c':(m.type==='pig'?'#f0aaa9':colors[m.type]);ctx.fillRect(q.x+w*.18,q.y-h*.85,w*.42,h*.43);
+ ctx.fillStyle='#30343a';ctx.fillRect(q.x-w*.32,q.y+h*.05,w*.12,h*.42);ctx.fillRect(q.x+w*.18,q.y+h*.05,w*.12,h*.42);ctx.fillRect(q.x-w*.34,q.y-h*.08,w*.12,h*.38);ctx.fillRect(q.x+w*.2,q.y-h*.08,w*.12,h*.38);
+ if(m.type==='zombie'){ctx.fillStyle='#222';ctx.fillRect(q.x+w*.27,q.y-h*.68,Math.max(2,w*.07),Math.max(2,h*.05))}ctx.restore()}
+function drawPlayer(){if(cameraMode==='first')return;const p=cameraPoint(px,py-.75,pz);if(p.z<.2)return;const q=projectCamera(p),scale=H*.75/p.z,w=scale*.42,h=scale*.95;ctx.save();ctx.fillStyle=skinPalette[currentSkin]?.[0]||'#b97853';ctx.fillRect(q.x-w*.28,q.y-h*.92,w*.56,h*.28);if(equipped.armor.includes('helmet')){ctx.fillStyle='#9da7ad';ctx.fillRect(q.x-w*.31,q.y-h*.98,w*.62,h*.25);ctx.fillStyle='#d5dde0';ctx.fillRect(q.x-w*.24,q.y-h*.98,w*.48,h*.07)}ctx.fillStyle=equipped.armor.includes('chest')?'#8a969d':'#4777ad';ctx.fillRect(q.x-w*.38,q.y-h*.64,w*.76,h*.48);if(equipped.armor.includes('boots')){ctx.fillStyle='#b8a16c';ctx.fillRect(q.x-w*.36,q.y-h*.18,w*.31,h*.42);ctx.fillRect(q.x+w*.05,q.y-h*.18,w*.31,h*.42)}else{ctx.fillStyle='#34495e';ctx.fillRect(q.x-w*.34,q.y-h*.18,w*.27,h*.42);ctx.fillRect(q.x+w*.07,q.y-h*.18,w*.27,h*.42)}if(equipped.weapon==='sword'){ctx.strokeStyle='#dce8ee';ctx.lineWidth=Math.max(2,scale*.055);ctx.beginPath();ctx.moveTo(q.x+w*.32,q.y-h*.35);ctx.lineTo(q.x+w*.68,q.y-h*.82);ctx.stroke();ctx.strokeStyle='#8a5a32';ctx.lineWidth=Math.max(3,scale*.07);ctx.beginPath();ctx.moveTo(q.x+w*.28,q.y-h*.37);ctx.lineTo(q.x+w*.43,q.y-h*.48);ctx.stroke()}ctx.restore()}
 function render(){drawSky();
  // distant terrain bands
  let horizon=H*.53+pitch*H*.15;ctx.fillStyle='#7fae6c';ctx.fillRect(0,horizon,W,H-horizon);
- const range=14, cx=Math.floor(px),cz=Math.floor(pz),items=[];
+ const range=10, cx=Math.floor(px),cz=Math.floor(pz),items=[];
  for(let x=cx-range;x<=cx+range;x++)for(let z=cz-range;z<=cz+range;z++){
    const h=heightAt(x,z);
-   for(let y=Math.max(0,h-10);y<=h+5;y++){
+   // Deep layers are fully buried in this solid terrain. Drawing the top 11
+   // layers is enough to show slopes, tree bases and exposed ore near cliffs.
+   for(let y=Math.max(WORLD_MIN_Y,h-10);y<=Math.min(WORLD_MAX_Y,h+5);y++){
      const t=get(x,y,z);if(t===null)continue;
      const p=cameraPoint(x,y,z);if(p.z>0.12&&p.z<range+3)items.push({x,y,z,t,dist:p.z});
    }
  }
  items.sort((a,b)=>b.dist-a.dist);for(const it of items)drawCube(it.x,it.y,it.z,it.t);
- drawHand();document.getElementById('coords').textContent=`X ${Math.floor(px)} · Z ${Math.floor(pz)}`;
+ if(isNight()){ctx.fillStyle='rgba(4,9,25,.36)';ctx.fillRect(0,0,W,H)}
+ for(const m of mobs)drawMob(m);drawPlayer();if(cameraMode==='first'&&equipped.weapon==='sword'){ctx.save();ctx.translate(W*.78,H*.82);ctx.rotate(-.48);ctx.fillStyle='#dce8ee';ctx.fillRect(-5,-H*.22,10,H*.22);ctx.fillStyle='#8a5a32';ctx.fillRect(-H*.012,-H*.025,H*.024,H*.07);ctx.restore()}
+ document.getElementById('coords').textContent=`X ${Math.floor(px)} · Z ${Math.floor(pz)}`;
 }
-function drawHand(){let sx=W*.77,sy=H*1.04;ctx.save();ctx.translate(sx,sy);ctx.rotate(-.16);ctx.fillStyle='#b97853';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.035,-H*.17);ctx.lineTo(W*.095,-H*.22);ctx.lineTo(W*.13,-H*.18);ctx.lineTo(W*.16,0);ctx.closePath();ctx.fill();ctx.fillStyle='#d4936d';ctx.fillRect(W*.045,-H*.16,W*.075,H*.11);
+function drawHand(){let sx=W*.77,sy=H*1.04;ctx.save();ctx.translate(sx,sy);ctx.rotate(-.16);ctx.fillStyle=skinPalette[currentSkin]?.[0]||skinPalette.classic[0];ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.035,-H*.17);ctx.lineTo(W*.095,-H*.22);ctx.lineTo(W*.13,-H*.18);ctx.lineTo(W*.16,0);ctx.closePath();ctx.fill();ctx.fillStyle=skinPalette[currentSkin]?.[1]||skinPalette.classic[1];ctx.fillRect(W*.045,-H*.16,W*.075,H*.11);
  if(selected===3){ctx.fillStyle='#704526';ctx.fillRect(-W*.008,-H*.22,W*.026,H*.23);ctx.fillStyle='#b27a44';ctx.fillRect(-W*.008,-H*.22,W*.026,H*.025)}
  ctx.restore()}
 const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.code.startsWith('Digit'))choose(+e.code.slice(5)-1);if(e.code==='Space'&&onGround){vy=5.8;onGround=false}if(e.code==='Escape'&&running){document.exitPointerLock?.();showMenu()}});
 addEventListener('keyup',e=>keys[e.code]=false);
-function choose(i){if(i>=0&&i<5){selected=i;document.querySelectorAll('.slot').forEach((el,j)=>el.classList.toggle('active',i===j))}}
+function choose(i){if(i>=0&&i<9){selected=i;drawHotbar()}}
 document.querySelectorAll('.slot').forEach(el=>{el.addEventListener('click',e=>{e.stopPropagation();choose(+el.dataset.i)});el.addEventListener('pointerdown',e=>e.stopPropagation())});
 let hotbarTouchX=null;const hotbar=document.getElementById('hotbar');
 hotbar.addEventListener('touchstart',e=>{if(e.touches.length)hotbarTouchX=e.touches[0].clientX},{passive:true});
-hotbar.addEventListener('touchend',e=>{if(hotbarTouchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-hotbarTouchX;if(Math.abs(dx)>28)choose((selected+(dx<0?1:4))%5);hotbarTouchX=null},{passive:true});
-canvas.addEventListener('click',()=>{if(running&&document.pointerLockElement!==canvas)canvas.requestPointerLock?.()});
+hotbar.addEventListener('touchend',e=>{if(hotbarTouchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-hotbarTouchX;if(Math.abs(dx)>28)choose((selected+(dx<0?1:8))%9);hotbarTouchX=null},{passive:true});
+canvas.addEventListener('click',()=>{if(!isTouch()&&running&&document.pointerLockElement!==canvas)canvas.requestPointerLock?.()});
 document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===canvas);
-document.addEventListener('mousemove',e=>{if(locked){yaw+=e.movementX*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch+e.movementY*.0022))}});
+document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch+e.movementY*.0022))}});
 function targetBlock(){
  let previous=null;
  for(let d=.25;d<5;d+=.06){
@@ -298,20 +698,44 @@ function targetBlock(){
  return null;
 }
 let lastAction=0;
-canvas.addEventListener('mousedown',e=>{if(!running)return;if(e.button===0)breakBlock();if(e.button===2)placeBlock()});canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('mousedown',e=>{if(!running)return;if(e.button===0){if(equipped.weapon==='sword')attackMob();else startMining()}if(e.button===2)placeBlock()});
+window.addEventListener('mouseup',stopMining);canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function message(s){let el=document.getElementById('centerMsg');el.textContent=s;el.style.opacity=1;clearTimeout(message.timer);message.timer=setTimeout(()=>el.style.opacity=0,900)}
-function breakBlock(){let t=targetBlock();if(!t){message('НЕТ БЛОКА В ПРИЦЕЛЕ');return}if(t.y<=0)return;world.set(key(t.x,t.y,t.z),null);sendNet({type:'block',x:t.x,y:t.y,z:t.z,value:null});blockCount++;document.getElementById('blocks').textContent=blockCount;message('БЛОК СЛОМАН +1')}
+let lastMobAttack=0;
+function attackMob(){const now=performance.now();if(now-lastMobAttack<420)return;lastMobAttack=now;let best=null,bestDist=3.4;for(const m of mobs){const dx=m.x-px,dz=m.z-pz,dist=Math.hypot(dx,dz);if(dist>bestDist)continue;const facing=(-Math.sin(yaw)*dx+Math.cos(yaw)*dz)/(dist||1);if(facing<.15)continue;best=m;bestDist=dist}if(!best){message('МОБ СЛИШКОМ ДАЛЕКО');return}best.hp=(best.hp??(best.type==='zombie'?4:3))-(equipped.weapon==='sword'?3:1);if(best.hp<=0){const kind=best.type;mobs=mobs.filter(m=>m!==best);message(kind==='zombie'?'ЗОМБИ УБИТ':'МОБ УБИТ')}else message(best.type==='zombie'?'ЗОМБИ ПОЛУЧИЛ УРОН':'МОБ ПОЛУЧИЛ УРОН')}
+let miningTimer=null,miningElapsed=0,miningTarget='';
+function startMining(){
+ if(!running||equipped.weapon==='sword'||miningTimer)return;
+ miningElapsed=0;miningTarget='';
+ miningTimer=setInterval(()=>{
+  const t=targetBlock();if(!t){miningElapsed=0;miningTarget='';return}
+  const k=key(t.x,t.y,t.z);if(k!==miningTarget){miningTarget=k;miningElapsed=0}
+  miningElapsed+=50;
+  const needed=equipped.tool==='pickaxe'?450:1600;
+  if(miningElapsed>=needed){stopMining();breakBlock()}
+ },50);
+}
+function stopMining(){if(miningTimer){clearInterval(miningTimer);miningTimer=null}miningElapsed=0;miningTarget=''}
+function breakBlock(){let t=targetBlock();if(!t){message('НЕТ БЛОКА В ПРИЦЕЛЕ');return}if(t.y<=WORLD_MIN_Y)return;const mined=get(t.x,t.y,t.z);world.set(key(t.x,t.y,t.z),null);sendNet({type:'block',x:t.x,y:t.y,z:t.z,value:null});const loot=({0:'wood',1:'wood',2:'stone',3:'wood',4:'sand',5:'brick',6:'plank',7:'glass',8:'gold',9:'obsidian',10:'coal',11:'ironOre',12:'goldOre',13:'diamond'})[mined]||'stone';addItem(loot,1);blockCount++;document.getElementById('blocks').textContent=blockCount;message('БЛОК СЛОМАН: '+itemDefs[loot].n)}
 function placeBlock(){
- if(blockCount<=0){message('НЕТ БЛОКОВ');return}
+ const chosenItem=hotbarSlots[selected];
+ if(!chosenItem){message('СНАЧАЛА ДОБАВЬ БЛОК В ХОТ-БАРЕ ЧЕРЕЗ ИНВЕНТАРЬ');return}
+ if((inventory[chosenItem]||0)<=0){message('ЭТОГО БЛОКА НЕТ В ИНВЕНТАРЕ');return}
  const t=targetBlock();if(!t){message('НАВЕДИСЬ НА БЛОК');return}
  const p=t.place;if(!p){message('НЕУДАЧНОЕ МЕСТО');return}
  const {x,y,z}=p;
  // Don't place a block inside the player's body.
  if(Math.hypot(x+.5-px,z+.5-pz)<.72&&y>=Math.floor(py-1.6)&&y<=Math.floor(py+0.35)){message('СЛИШКОМ БЛИЗКО');return}
- setBlock(x,y,z,selected);sendNet({type:'block',x,y,z,value:selected});blockCount--;document.getElementById('blocks').textContent=blockCount;message('БЛОК ПОСТАВЛЕН');
+ // Ставим только блок, назначенный в выбранный слот хот-бара.
+ const resource=chosenItem,blockType=placeableItems[chosenItem];
+ inventory[resource]--;saveInventory();renderInventory('items');
+ setBlock(x,y,z,blockType);sendNet({type:'block',x,y,z,value:blockType});
+ document.getElementById('blocks').textContent=blockCount;drawHotbar();message('БЛОК ПОСТАВЛЕН: '+types[blockType].name);
 }
-canvas.addEventListener('wheel',e=>choose((selected+(e.deltaY>0?1:4))%5));
-document.getElementById('break').onclick=breakBlock;document.getElementById('place').onclick=placeBlock;document.getElementById('jump').onclick=()=>{if(onGround){vy=5.8;onGround=false}};
+canvas.addEventListener('wheel',e=>choose((selected+(e.deltaY>0?1:8))%9));
+document.getElementById('viewToggle').onclick=()=>{cameraMode=cameraMode==='third'?'first':'third';localStorage.setItem('blocklandCameraMode',cameraMode);document.getElementById('viewToggle').textContent=cameraMode==='third'?'👁 3-е лицо':'👁 1-е лицо';message(cameraMode==='third'?'ВИД ОТ ТРЕТЬЕГО ЛИЦА':'ВИД ОТ ПЕРВОГО ЛИЦА')};
+ document.getElementById('viewToggle').textContent=cameraMode==='third'?'👁 3-е лицо':'👁 1-е лицо';
+const breakBtn=document.getElementById('break');breakBtn.onclick=e=>e.preventDefault();breakBtn.addEventListener('pointerdown',e=>{e.preventDefault();startMining()});['pointerup','pointercancel','pointerleave'].forEach(ev=>breakBtn.addEventListener(ev,stopMining));document.getElementById('attack').onclick=attackMob;document.getElementById('place').onclick=placeBlock;document.getElementById('jump').onclick=()=>{if(onGround){vy=5.8;onGround=false}};
 
  // Touchscreen controls: virtual movement stick, drag-to-look, and action buttons.
  const mobileUI=document.getElementById('mobile'), stickBase=document.getElementById('stickBase'), stickKnob=document.getElementById('stickKnob');
@@ -329,21 +753,75 @@ document.getElementById('break').onclick=breakBlock;document.getElementById('pla
  stickBase.addEventListener('pointerdown',e=>{e.preventDefault();stickId=e.pointerId;stickBase.setPointerCapture(e.pointerId);updateStick(e)});
  stickBase.addEventListener('pointermove',e=>{if(e.pointerId===stickId){e.preventDefault();updateStick(e)}});
  stickBase.addEventListener('pointerup',e=>{if(e.pointerId===stickId)resetStick()});
+
  stickBase.addEventListener('pointercancel',resetStick);
+
+ // D-pad mode: hold a direction to move.
+ const dpadDirections={dpadUp:[0,1],dpadDown:[0,-1],dpadLeft:[-1,0],dpadRight:[1,0]};
+ const dpadHeld=new Set();
+ Object.entries(dpadDirections).forEach(([id,vec])=>{
+   const btn=document.getElementById(id);
+   const down=e=>{e.preventDefault();dpadHeld.add(id);};
+   const up=e=>{e.preventDefault();dpadHeld.delete(id);};
+   btn.addEventListener('pointerdown',down);
+   ['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,up));
+ });
+ function updateDpadMovement(){
+   if(document.body.classList.contains('mode-dpad')){
+     touchStrafe=(dpadHeld.has('dpadRight')?1:0)-(dpadHeld.has('dpadLeft')?1:0);
+     touchForward=(dpadHeld.has('dpadUp')?1:0)-(dpadHeld.has('dpadDown')?1:0);
+   }
+ }
+ const controlModePanel=document.getElementById('controlModePanel');
+ let selectedControlMode='aim';
+ document.querySelector('input[name="controlMode"][value="aim"]').checked=true;
+ applyControlMode('aim');
+ function applyControlMode(mode){
+   selectedControlMode=mode;
+   document.body.classList.remove('mode-dpad','mode-tap','mode-aim');
+   document.body.classList.add('mode-'+mode);
+   document.getElementById('lookHint').textContent=mode==='tap'?'ПРОВЕДИ ПАЛЬЦЕМ — ОСМОТР · КОСНИСЬ БЛОКА':'ПРОВЕДИ ПАЛЬЦЕМ — ОСМОТР';
+ }
+ document.getElementById('selectControlMode').onclick=()=>{
+   const choice=document.querySelector('input[name="controlMode"]:checked');
+   applyControlMode(choice?choice.value:'aim');
+   controlModePanel.style.display='none';
+   beginGame();
+ };
+
  canvas.addEventListener('pointerdown',e=>{
    if(e.pointerType!=='touch'||!running)return;
-   // The left lower side is reserved for the movement stick; all other canvas drags look around.
-   if(e.clientX<innerWidth*.42&&e.clientY>innerHeight*.55)return;
+   // FPS-style mobile layout: left half is movement; right half is camera look.
+   // Start looking anywhere on the right half, then keep tracking that finger.
+   if(e.clientX<innerWidth*.48)return;
    lookId=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
    canvas.setPointerCapture?.(e.pointerId);
  },{passive:false});
  canvas.addEventListener('pointermove',e=>{
    if(e.pointerType==='touch'&&e.pointerId===lookId&&running){
-     e.preventDefault();yaw+=(e.clientX-lastLookX)*.0045;
-     pitch=Math.max(-1.35,Math.min(1.35,pitch+(e.clientY-lastLookY)*.0035));
+     e.preventDefault();
+     const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;
+     // Swipe right turns right; swipe up looks up, like common first-person mobile games.
+     yaw-=dx*.0045*lookSensitivity;
+     pitch=Math.max(-1.35,Math.min(1.35,pitch+dy*.0035*lookSensitivity));
      lastLookX=e.clientX;lastLookY=e.clientY;
    }
  },{passive:false});
+
+ let touchLookStartX=0,touchLookStartY=0,touchLookMoved=false;
+ canvas.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch'&&running&&selectedControlMode==='tap'){
+     touchLookStartX=e.clientX;touchLookStartY=e.clientY;touchLookMoved=false;
+   }
+ },{passive:true});
+ canvas.addEventListener('pointermove',e=>{
+   if(e.pointerType==='touch'&&Math.hypot(e.clientX-touchLookStartX,e.clientY-touchLookStartY)>12)touchLookMoved=true;
+ },{passive:true});
+ canvas.addEventListener('pointerup',e=>{
+   if(e.pointerType==='touch'&&running&&selectedControlMode==='tap'&&!touchLookMoved){
+     breakBlock();
+   }
+ });
  const stopLook=e=>{if(e.pointerId===lookId)lookId=null};
  canvas.addEventListener('pointerup',stopLook);canvas.addEventListener('pointercancel',stopLook);
  document.getElementById('rotateScreen').addEventListener('click',async()=>{
@@ -360,9 +838,12 @@ document.getElementById('break').onclick=breakBlock;document.getElementById('pla
  document.getElementById('sprint').addEventListener('pointerdown',e=>{e.preventDefault();sprintTouch=true});
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.getElementById('sprint').addEventListener(ev,()=>sprintTouch=false));
  document.addEventListener('contextmenu',e=>{if(isTouch())e.preventDefault()});
- document.addEventListener('touchmove',e=>{if(running)e.preventDefault()},{passive:false});
+ document.addEventListener('touchmove',e=>{
+    // Не блокируем жесты прокрутки, когда палец находится в инвентаре.
+    if(running && !e.target.closest('#inventoryPanel')) e.preventDefault();
+  },{passive:false});
 let prev=performance.now();
-function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){let speed=(keys.ShiftLeft||keys.ShiftRight||sprintTouch)?7:4.2,forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)+touchForward,strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchStrafe;let l=Math.hypot(forward,strafe)||1;forward/=l;strafe/=l;
+function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){updateMobs(dt);updateDpadMovement();if(py<heightAt(Math.floor(px),Math.floor(pz))-2){py=heightAt(Math.floor(px),Math.floor(pz))+2.6;vy=0;onGround=true}let speed=(keys.ShiftLeft||keys.ShiftRight||sprintTouch)?7:4.2,forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)+touchForward,strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchStrafe;let l=Math.hypot(forward,strafe)||1;forward/=l;strafe/=l;
  let nx=px+(-Math.sin(yaw)*forward+Math.cos(yaw)*strafe)*speed*dt,nz=pz+(Math.cos(yaw)*forward+Math.sin(yaw)*strafe)*speed*dt;
  const bodyBlocked=(x,z,eyeY=py)=>{
    const bx=Math.floor(x),bz=Math.floor(z);
@@ -382,6 +863,9 @@ function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){let
  tryMove(nx,pz,'x');
  tryMove(px,nz,'z');
  vy-=12*dt;py+=vy*dt;
+ py=Math.max(WORLD_MIN_Y+1.6,Math.min(WORLD_MAX_Y-0.25,py));
+ if(py<=WORLD_MIN_Y+1.6&&vy<0)vy=0;
+ if(py>=WORLD_MAX_Y-0.25&&vy>0)vy=0;
  // Find the actual block directly beneath the player's feet. Do not use
  // heightAt() as a fallback: removed terrain must leave a real hole to fall into.
  let floor=-Infinity;
@@ -392,8 +876,43 @@ function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){let
  if(py<floor){py=floor;vy=0;onGround=true}
  else if(py>floor+0.08){onGround=false}
  }render();requestAnimationFrame(tick)}
-function showMenu(){running=false;document.getElementById('overlay').style.display='grid'}
-document.getElementById('start').onclick=()=>{running=true;document.getElementById('overlay').style.display='none';connectOnline();if(!isTouch())canvas.requestPointerLock?.()};
+function showMenu(){
+ running=false;document.body.classList.remove('game-running');dpadHeld.clear();touchForward=0;touchStrafe=0;stickId=null;lookId=null;
+ if(document.pointerLockElement)document.exitPointerLock?.();
+ document.getElementById('inventoryBtn').style.display='none';
+ document.getElementById('inventoryPanel').style.display='none';
+ controlModePanel.style.display='none';
+ document.getElementById('overlay').style.display='grid';
+ showOnlyMenu('mainMenu');
+}
+function showOnlyMenu(id){['mainMenu','multiplayerMenu','skinsMenu','settingsMenu'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none')}
+document.getElementById('openSkins').onclick=()=>{showOnlyMenu('skinsMenu');document.querySelectorAll('.skin-choice').forEach(b=>b.classList.toggle('selected',b.dataset.skin===currentSkin))};
+document.getElementById('backFromSkins').onclick=()=>showOnlyMenu('mainMenu');
+document.querySelectorAll('.skin-choice').forEach(b=>b.onclick=()=>{currentSkin=b.dataset.skin;localStorage.setItem('blocklandSkin',currentSkin);document.querySelectorAll('.skin-choice').forEach(x=>x.classList.toggle('selected',x===b))});
+document.getElementById('openSettings').onclick=()=>showOnlyMenu('settingsMenu');
+document.getElementById('backFromSettings').onclick=()=>showOnlyMenu('mainMenu');
+const sens=document.getElementById('sensitivity');sens.value=Math.round(lookSensitivity*100);document.getElementById('sensitivityValue').textContent=sens.value+'%';sens.oninput=()=>{lookSensitivity=Number(sens.value)/100;document.getElementById('sensitivityValue').textContent=sens.value+'%';localStorage.setItem('blocklandSensitivity',sens.value)};
+const coordsToggle=document.getElementById('showCoords'),crossToggle=document.getElementById('showCrosshair');coordsToggle.checked=localStorage.getItem('blocklandCoords')!=='false';crossToggle.checked=localStorage.getItem('blocklandCrosshair')!=='false';document.getElementById('coords').style.display=coordsToggle.checked?'inline':'none';document.getElementById('cross').style.display=crossToggle.checked?'block':'none';coordsToggle.onchange=()=>{document.getElementById('coords').style.display=coordsToggle.checked?'inline':'none';localStorage.setItem('blocklandCoords',coordsToggle.checked)};crossToggle.onchange=()=>{document.getElementById('cross').style.display=crossToggle.checked?'block':'none';localStorage.setItem('blocklandCrosshair',crossToggle.checked)};
+document.getElementById('openMultiplayer').onclick=()=>{showOnlyMenu('multiplayerMenu')};
+document.getElementById('backToMenu').onclick=()=>{showOnlyMenu('mainMenu')};
+function beginGame(){
+ // Always place the player on the actual surface, never inside underground blocks.
+ px=0;pz=0;py=heightAt(0,0)+2.6;vy=0;onGround=true;
+ running=true;document.body.classList.add('game-running');document.getElementById('inventoryBtn').style.display='block';
+ document.getElementById('overlay').style.display='none';
+ mobileUI.style.display='block';connectOnline();if(!isTouch())canvas.requestPointerLock?.();
+}
+document.getElementById('returnMenuBtn').addEventListener('click',showMenu);
+document.getElementById('playerNick').value=playerName;
+document.getElementById('start').onclick=()=>{
+ const nick=document.getElementById('playerNick').value.trim();
+ if(!nick){message('СНАЧАЛА ВВЕДИ НИК');document.getElementById('playerNick').focus();return}
+ playerName=nick.slice(0,16);localStorage.setItem('blocklandPlayerNick',playerName);
+ document.getElementById('overlay').style.display='none';
+ document.querySelector('input[name="controlMode"][value="aim"]').checked=true;
+ applyControlMode('aim');
+ controlModePanel.style.display='flex';
+};
 requestAnimationFrame(tick);
 })();
 </script></body></html>
