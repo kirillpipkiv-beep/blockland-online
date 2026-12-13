@@ -33,6 +33,8 @@ button{width:100%;padding:14px;border:0;border-radius:8px;margin-top:18px;backgr
 #actionButtons button{width:56px;height:56px}
 #actionButtons .wide{width:64px;height:64px;background:#c4f58dcc;color:#142019}
 #actionButtons #rotateScreen{background:#38556dcc;font-size:17px}
+/* Инвентарь вынесен на самый правый край экрана. */
+#actionButtons #inventoryBtn{position:fixed;right:12px;top:50%;bottom:auto;transform:translateY(-50%);z-index:9;display:block;width:56px;height:56px;padding:0;border:2px solid #ffffff70;border-radius:10px;background:#17232be8;color:#fff;pointer-events:auto}
 /* PHONE-ONLY BUILD */
 @media(min-width:701px){#mobile{display:block}#help{display:none}}
 #help{display:none}
@@ -134,10 +136,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stickKnob{left:34px;top:34px;width:44px;height:44px;background:#dce7f0cc;border:2px solid #fff;}
 #actionButtons{right:14px;bottom:78px;width:150px;height:150px;display:grid;grid-template-columns:repeat(2,62px);grid-template-rows:repeat(2,62px);gap:8px;align-content:end;justify-content:end;pointer-events:none;}
 #actionButtons button{width:58px;height:58px;min-width:58px;min-height:58px;border-radius:50%;background:#26364dcc;border:2px solid #ffffffa0;box-shadow:0 3px 0 #1119,inset 0 0 0 1px #fff3;font-size:21px;}
-#actionButtons #jump{grid-column:2;grid-row:1;background:#496d9ddd;}
+#actionButtons #runButton{grid-column:2;grid-row:1;background:#c4f58dcc;color:#142019;font-weight:900;}
 #actionButtons #break{grid-column:1;grid-row:2;}
 #actionButtons #place{grid-column:2;grid-row:2;}
-#actionButtons #sprint{position:absolute;right:68px;bottom:136px;width:44px;height:44px;min-width:44px;min-height:44px;font-size:17px;}
+#actionButtons #inventoryBtn{position:absolute;right:68px;bottom:136px;display:block;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;font-size:20px;border:1px solid #ffffff90;border-radius:10px;background:#17232bd9;color:#fff;}
 #actionButtons #rotateScreen{position:absolute;right:0;bottom:-50px;width:38px;height:38px;min-width:38px;min-height:38px;font-size:14px;}
 #inventoryPanel{touch-action:auto;}
 .inv-card{touch-action:auto;overscroll-behavior:contain;}
@@ -289,6 +291,41 @@ body.game-running #returnMenuBtn{display:block}
 }
 
 </style>
+
+<style id="inventory-redesign-reference">
+/* Новый инвентарь: разделы слева, содержимое справа — как на образце. */
+#inventoryPanel .inv-card{
+ width:min(920px,94vw)!important;height:min(76dvh,620px)!important;max-height:76dvh!important;
+ display:grid!important;grid-template-columns:minmax(145px,32%) minmax(0,1fr)!important;
+ grid-template-rows:auto minmax(0,1fr) auto!important;gap:8px!important;
+ padding:12px!important;background:#bdbdbd!important;color:#252525!important;
+ border:5px solid #eee!important;border-right-color:#555!important;border-bottom-color:#555!important;
+ border-radius:0!important;box-shadow:0 8px 35px #000b!important;
+}
+#inventoryPanel .inv-head{grid-column:1/-1!important;grid-row:1!important;min-height:42px!important}
+#inventoryPanel .inv-head h2{color:#fff!important;text-shadow:1px 2px #555!important;font-size:clamp(17px,3vw,26px)!important}
+#inventoryPanel .inv-close{background:#777!important;color:#fff!important;border:3px outset #ddd!important;border-radius:0!important;width:48px!important;height:44px!important}
+#inventoryPanel .inv-tabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;min-height:0!important}
+#inventoryPanel .inv-tabs button{flex:0 0 auto!important;width:100%!important;min-height:54px!important;margin:0!important;padding:8px!important;background:#777!important;color:#fff!important;border:3px outset #ddd!important;border-radius:0!important;font-size:clamp(11px,1.8vw,16px)!important;font-weight:900!important}
+#inventoryPanel .inv-tabs button:active{border-style:inset!important}
+#inventoryPanel #invContent{grid-column:2!important;grid-row:2!important;min-width:0!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:auto!important;padding:4px!important;background:#aaa!important;border:2px inset #eee!important;color:#222!important}
+#inventoryPanel .inv-grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))!important;gap:6px!important}
+#inventoryPanel .inv-item,#inventoryPanel .recipe{background:#777!important;color:#fff!important;border:2px solid #aaa!important;border-radius:0!important;box-shadow:inset 0 0 0 1px #555!important;font-size:clamp(10px,1.5vw,13px)!important}
+#inventoryPanel .inv-item{min-height:62px!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important}
+#inventoryPanel .inv-item b{color:#fff!important}
+#inventoryPanel .recipe{margin:5px 0!important;padding:8px!important}
+#inventoryPanel .recipe button{background:#777!important;color:#fff!important;border:3px outset #ddd!important;border-radius:0!important}
+#inventoryPanel .inv-note{grid-column:1/-1!important;grid-row:3!important;margin:0!important;color:#333!important;font-size:10px!important}
+/* Переносим кнопку рюкзака в точку, отмеченную стрелкой на скриншоте. */
+#actionButtons #inventoryBtn{position:fixed!important;right:92px!important;bottom:126px!important;top:auto!important;transform:none!important;z-index:15!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;border-radius:10px!important}
+@media (orientation:landscape) and (max-height:520px){
+ #inventoryPanel .inv-card{width:min(920px,94vw)!important;height:82dvh!important;max-height:82dvh!important;grid-template-columns:minmax(125px,29%) minmax(0,1fr)!important;padding:8px!important}
+ #inventoryPanel .inv-tabs button{min-height:40px!important;padding:5px!important}
+ #actionButtons #inventoryBtn{right:82px!important;bottom:78px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+}
+@media(max-width:700px){#inventoryPanel .inv-card{width:96vw!important;grid-template-columns:minmax(105px,30%) minmax(0,1fr)!important;padding:7px!important;gap:5px!important}#inventoryPanel .inv-tabs button{min-height:44px!important;font-size:10px!important}}
+</style>
+
 </head><body>
 <canvas id="world"></canvas>
 <div id="onlineStatus">● Не подключено</div>
@@ -304,18 +341,17 @@ body.game-running #returnMenuBtn{display:block}
  <div id="stickBase"><div id="stickKnob"></div></div>
  <div id="lookHint">ПРОВЕДИ ПАЛЬЦЕМ — ОСМОТР</div>
  <div id="dpad"><button id="dpadUp">▲</button><button id="dpadLeft">◀</button><button id="dpadRight">▶</button><button id="dpadDown">▼</button></div>
- <div id="actionButtons"><button id="jump">⬆</button><button id="attack">⚔️</button><button id="break">⛏</button><button id="place">＋</button><button id="sprint" class="wide">🏃</button><button id="rotateScreen" title="Повернуть экран">🔄</button></div>
+ <div id="actionButtons"><button id="runButton" title="Бег">🏃</button><button id="interact">✋</button><button id="attack">⚔️</button><button id="break">⛏</button><button id="place">＋</button><button id="inventoryBtn" title="Инвентарь">🎒</button><button id="jumpButton" title="Прыжок">⬆</button><button id="rotateScreen" title="Повернуть экран">🔄</button></div>
 </div>
-<button id="inventoryBtn">🎒 ИНВЕНТАРЬ</button>
  <button id="returnMenuBtn" type="button">☰ МЕНЮ</button>
-<div id="inventoryPanel"><div class="inv-card"><div class="inv-head"><h2>🎒 ИНВЕНТАРЬ И КРАФТ</h2><button class="inv-close" id="closeInventory">✕</button></div><div class="inv-tabs"><button data-tab="items">РЕСУРСЫ</button><button data-tab="craft">КРАФТ</button><button data-tab="gear">ЭКИПИРОВКА</button></div><div id="invContent"></div><p class="inv-note">Инвентарь и рецепты пока хранятся на этом устройстве. Серверная синхронизация предметов между игроками ещё не реализована.</p></div></div>
+<div id="inventoryPanel"><div class="inv-card"><div class="inv-head"><h2>🎒 ИНВЕНТАРЬ И КРАФТ</h2><button class="inv-close" id="closeInventory">✕</button></div><div class="inv-tabs"><button data-tab="items">РЕСУРСЫ</button><button data-tab="craft">КРАФТ</button><button data-tab="gear">ЭКИПИРОВКА</button><button data-tab="bench">ВЕРСТАК</button></div><div id="invContent"></div><p class="inv-note">Инвентарь и рецепты пока хранятся на этом устройстве. Серверная синхронизация предметов между игроками ещё не реализована.</p></div></div>
 <div id="overlay"><div class="card menu-card">
  <div class="tag">ТВОЙ БЛОЧНЫЙ МИР</div><h1>BLOCK<span>LAND</span></h1>
  <div id="mainMenu">
   <div class="desc">Строй, исследуй и играй вместе с другими.</div>
   <button id="openMultiplayer">МУЛЬТИПЛЕЕР</button>
   <div class="menu-actions"><button id="openSkins">СКИНЫ</button><button id="openSettings">НАСТРОЙКИ</button></div>
-  <div class="menu-foot">ВЕРСИЯ ONLINE · ПУБЛИЧНЫЙ МИР</div>
+  <div class="menu-foot">ОБЫЧНАЯ ВЕРСИЯ · ВЫЖИВАНИЕ</div>
  </div>
  <div id="multiplayerMenu" style="display:none">
   <div class="server-heading">СЕТЕВАЯ ИГРА</div>
@@ -327,7 +363,7 @@ body.game-running #returnMenuBtn{display:block}
  </div>
  <div id="skinsMenu" style="display:none">
   <div class="server-heading">ВЫБЕРИ СКИН</div>
-  <div class="desc">Выбранный внешний вид руки сохраняется на этом устройстве.</div>
+  <div class="desc">Скин персонажа отображается другим игрокам при поддержке сервером сетевого протокола.</div>
   <div class="skin-grid">
    <button class="skin-choice" data-skin="classic"><span class="skin-preview">🧑🏻</span>Классика</button>
    <button class="skin-choice" data-skin="light"><span class="skin-preview">🧑🏼</span>Светлый</button>
@@ -359,6 +395,8 @@ body.game-running #returnMenuBtn{display:block}
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d',{alpha:false});
 let W=innerWidth,H=innerHeight, running=false, locked=false, yaw=0,pitch=0,px=0,pz=0,py=4.65,vy=0,onGround=true,selected=0,blockCount=12,score=0;
 let worldClock=0,mobSpawnTimer=0,mobs=[],mobId=0;
+let nightNumber=0,nightPyramids=[];
+let playerHealth=10,playerHunger=10,hungerTimer=0,starveTimer=0,lastPlayerDamage=0;
 let playerName=localStorage.getItem('blocklandPlayerNick')||'';
 let cameraMode=localStorage.getItem('blocklandCameraMode')||'third';
 const types=[
@@ -376,18 +414,28 @@ const types=[
  {name:'железная руда',top:'#b87955',side:'#80513e',emoji:'🟤'},
  {name:'золотая руда',top:'#e5bd42',side:'#98751e',emoji:'🟡'},
  {name:'алмазная руда',top:'#59d9d4',side:'#258e91',emoji:'💎'},
- {name:'бедrock',top:'#34343b',side:'#202027',emoji:'⬛'}
+ {name:'бедrock',top:'#34343b',side:'#202027',emoji:'⬛'},
+ {name:'вода',top:'#3c9fe0',side:'#2879b5',emoji:'💧'},
+ {name:'листва',top:'#3f9b43',side:'#287536',emoji:'🌿'},
+ {name:'дверь',top:'#a8753e',side:'#76502c',emoji:'🚪'},
+ {name:'люк',top:'#bd8b50',side:'#805b32',emoji:'▤'},
+ {name:'кровать',top:'#d94c55',side:'#9d3039',emoji:'🛏️'},
+ {name:'верстак',top:'#b9824b',side:'#76502f',emoji:'🛠️'}
 ];
-const world=new Map();const key=(x,y,z)=>`${x},${y},${z}`;
+const world=new Map();const key=(x,y,z)=>`${x},${y},${z}`;const openedBlocks=new Set();
 const skinPalette={classic:['#b97853','#d4936d'],light:['#e4b58d','#f2c9a7'],dark:['#75452f','#996044'],forest:['#b97853','#d4936d'],gold:['#d9aa62','#f0c77e'],robot:['#899da8','#c5d3dc']};
 let currentSkin=localStorage.getItem('blocklandSkin')||'classic',lookSensitivity=Number(localStorage.getItem('blocklandSensitivity')||100)/100;
-let socket=null, onlineId=null, remotePlayers=new Map(), lastNetSend=0;
+let socket=null, onlineId=null, remotePlayers=new Map(), lastNetSend=0, lastAttackNet=0;
+const skinClothes={classic:'#4777ad',light:'#6d8cbd',dark:'#a45b35',forest:'#426b3e',gold:'#c49a32',robot:'#7d929e'};
 const statusEl=document.getElementById('onlineStatus'),chatEl=document.getElementById('chat'),chatLog=document.getElementById('chatLog');
-const itemDefs={wood:{n:'Древесина',e:'🪵'},stone:{n:'Камень',e:'🪨'},sand:{n:'Песок',e:'🟨'},brick:{n:'Кирпич',e:'🧱'},plank:{n:'Доски',e:'🪚'},glass:{n:'Стекло',e:'🪟'},gold:{n:'Золото',e:'🪙'},obsidian:{n:'Обсидиан',e:'🟪'},coal:{n:'Уголь',e:'⚫'},ironOre:{n:'Железная руда',e:'🟤'},goldOre:{n:'Золотая руда',e:'🟡'},diamond:{n:'Алмаз',e:'💎'},stick:{n:'Палка',e:'🥢'},pickaxe:{n:'Каменная кирка',e:'⛏️'},sword:{n:'Каменный меч',e:'⚔️'},bow:{n:'Лук',e:'🏹'},helmet:{n:'Шлем',e:'🪖'},chest:{n:'Нагрудник',e:'🥋'},boots:{n:'Ботинки',e:'🥾'}};
-let inventory=JSON.parse(localStorage.getItem('blocklandInventory')||'null')||{wood:4,stone:6,sand:3,brick:0,plank:0,glass:0,gold:0,obsidian:0,coal:0,ironOre:0,goldOre:0,diamond:0,stick:0,pickaxe:0,sword:0,bow:0,helmet:0,chest:0,boots:0};
+const itemDefs={wood:{n:'Древесина',e:'🪵'},stone:{n:'Камень',e:'🪨'},sand:{n:'Песок',e:'🟨'},brick:{n:'Кирпич',e:'🧱'},plank:{n:'Доски',e:'🪚'},glass:{n:'Стекло',e:'🪟'},gold:{n:'Золото',e:'🪙'},obsidian:{n:'Обсидиан',e:'🟪'},coal:{n:'Уголь',e:'⚫'},ironOre:{n:'Железная руда',e:'🟤'},goldOre:{n:'Золотая руда',e:'🟡'},diamond:{n:'Алмаз',e:'💎'},stick:{n:'Палка',e:'🥢'},pickaxe:{n:'Каменная кирка',e:'⛏️'},sword:{n:'Каменный меч',e:'⚔️'},bow:{n:'Лук',e:'🏹'},arrow:{n:'Стрела',e:'➶'},helmet:{n:'Шлем',e:'🪖'},chest:{n:'Нагрудник',e:'🥋'},boots:{n:'Ботинки',e:'🥾'},dirt:{n:'Земля',e:'🟫'},leaves:{n:'Листва',e:'🌿'},door:{n:'Дверь',e:'🚪'},trapdoor:{n:'Люк',e:'▤'},bed:{n:'Кровать',e:'🛏️'},fishingRod:{n:'Удочка',e:'🎣'},workbench:{n:'Верстак',e:'🛠️'},pistol:{n:'Пистолет',e:'🔫'},fish:{n:'Рыба',e:'🐟'},meat:{n:'Сырое мясо',e:'🥩'}};
+let inventory=JSON.parse(localStorage.getItem('blocklandInventory')||'null')||{wood:4,stone:6,sand:3,brick:0,plank:0,glass:0,gold:0,obsidian:0,coal:0,ironOre:0,goldOre:0,diamond:0,stick:0,pickaxe:0,sword:0,bow:0,arrow:0,helmet:0,chest:0,boots:0,dirt:0,leaves:0,door:0,trapdoor:0,bed:0,fishingRod:0,workbench:0,pistol:1,fish:0,meat:0};
+// Обычный режим: стандартные ресурсы без бесконечных запасов. Пистолет доступен с начала игры.
+inventory.pistol=Math.max(1,inventory.pistol||0);localStorage.setItem('blocklandInventory',JSON.stringify(inventory));
 // Панель быстрого доступа начинается пустой при каждом новом входе в игру.
-const hotbarSlots=Array(9).fill(null);
-const placeableItems={wood:3,stone:2,sand:4,brick:5,plank:6,glass:7,gold:8,obsidian:9};
+if(inventory.arrow===undefined)inventory.arrow=0;if(inventory.workbench===undefined)inventory.workbench=0;
+const hotbarSlots=Array(9).fill(null);hotbarSlots[0]='pistol';
+const placeableItems={wood:3,stone:2,sand:4,brick:5,plank:6,glass:7,gold:8,obsidian:9,dirt:1,leaves:16,door:17,trapdoor:18,bed:19,workbench:20};
 function drawHotbar(){
  document.querySelectorAll('#hotbar .slot').forEach((el,i)=>{
   const id=hotbarSlots[i],def=id?itemDefs[id]:null;
@@ -397,7 +445,7 @@ function drawHotbar(){
  });
 }
 function toggleHotbarItem(id){
- if(!(id in placeableItems)){message('ЭТОТ ПРЕДМЕТ НЕЛЬЗЯ ПОСТАВИТЬ');return}
+ if(!(id in placeableItems)&&id!=='fishingRod'&&id!=='pistol'){message('ЭТОТ ПРЕДМЕТ НЕЛЬЗЯ ПОСТАВИТЬ');return}
  const existing=hotbarSlots.indexOf(id);
  if(existing!==-1){hotbarSlots[existing]=null;drawHotbar();renderInventory('items');message('УБРАНО ИЗ ХОТ-БАРА');return}
  if((inventory[id]||0)<=0){message('НЕТ ЭТОГО ПРЕДМЕТА');return}
@@ -410,9 +458,12 @@ let equipped={tool:'hand',weapon:'none',armor:[]};
 function saveInventory(){localStorage.setItem('blocklandInventory',JSON.stringify(inventory))}
 function addItem(id,n=1){inventory[id]=(inventory[id]||0)+n;saveInventory();renderInventory()}
 function spend(cost){for(const [id,n] of Object.entries(cost))if((inventory[id]||0)<n)return false;for(const [id,n] of Object.entries(cost))inventory[id]-=n;saveInventory();return true}
-const recipes=[
+const basicRecipes=[
+ {id:'stick',name:'Палки ×4',emoji:'🥢',cost:{wood:1},out:{stick:4}},
+ {id:'workbench',name:'Верстак',emoji:'🛠️',cost:{wood:4},out:{workbench:1}}
+];
+const benchRecipes=[
  {id:'plank',name:'Доски ×4',emoji:'🪚',cost:{wood:1},out:{plank:4}},
- {id:'stick',name:'Палки ×4',emoji:'🥢',cost:{plank:2},out:{stick:4}},
  {id:'brick',name:'Кирпич ×2',emoji:'🧱',cost:{stone:2,sand:1},out:{brick:2}},
  {id:'glass',name:'Стекло ×2',emoji:'🪟',cost:{sand:3},out:{glass:2}},
  {id:'gold',name:'Золотой блок',emoji:'🪙',cost:{stone:2,wood:2},out:{gold:1}},
@@ -420,14 +471,19 @@ const recipes=[
  {id:'pickaxe',name:'Каменная кирка',emoji:'⛏️',cost:{stone:3,stick:2},out:{pickaxe:1}},
  {id:'sword',name:'Каменный меч',emoji:'⚔️',cost:{stone:2,stick:1},out:{sword:1}},
  {id:'bow',name:'Лук',emoji:'🏹',cost:{wood:3,stick:2},out:{bow:1}},
+ {id:'arrow',name:'Стрелы ×4',emoji:'➶',cost:{stick:1,stone:1},out:{arrow:4}},
  {id:'helmet',name:'Шлем',emoji:'🪖',cost:{stone:5},out:{helmet:1}},
  {id:'chest',name:'Нагрудник',emoji:'🥋',cost:{stone:8},out:{chest:1}},
- {id:'boots',name:'Ботинки',emoji:'🥾',cost:{stone:4},out:{boots:1}}
+ {id:'boots',name:'Ботинки',emoji:'🥾',cost:{stone:4},out:{boots:1}},
+ {id:'door',name:'Дверь',emoji:'🚪',cost:{plank:6},out:{door:1}},
+ {id:'trapdoor',name:'Люк',emoji:'▤',cost:{plank:3},out:{trapdoor:1}},
+ {id:'bed',name:'Кровать',emoji:'🛏️',cost:{plank:3,leaves:2},out:{bed:1}},
+ {id:'fishingRod',name:'Удочка',emoji:'🎣',cost:{wood:3,stick:2},out:{fishingRod:1}}
 ];
 function renderInventory(tab='items'){
  const host=document.getElementById('invContent');if(!host)return;
- if(tab==='items'){host.innerHTML='<div class="inv-grid">'+Object.entries(itemDefs).map(([id,it])=>{const canPlace=id in placeableItems,added=hotbarSlots.includes(id);return `<div class="inv-item" ${canPlace?`data-hotitem="${id}" role="button" tabindex="0" style="cursor:pointer;border:2px solid ${added?'#9bd66b':'#ffffff35'}"`:''}><span>${it.e} ${it.n}</span><b>×${inventory[id]||0}${canPlace?(added?' · В хот-баре':' · Нажми, чтобы добавить'):''}</b></div>`}).join('')+'</div>';host.querySelectorAll('[data-hotitem]').forEach(el=>{const act=()=>toggleHotbarItem(el.dataset.hotitem);el.onclick=act;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});return}
- if(tab==='craft'){host.innerHTML='<div class="craft-scroll">'+recipes.map(r=>`<div class="recipe"><span>${r.emoji} <b>${r.name}</b><br><small>Нужно: ${Object.entries(r.cost).map(([id,n])=>`${itemDefs[id].n} ×${n}`).join(', ')}</small></span><button data-craft="${r.id}">Создать</button></div>`).join('')+'</div>';host.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const r=recipes.find(x=>x.id===b.dataset.craft);if(!spend(r.cost)){message('НЕ ХВАТАЕТ РЕСУРСОВ');return}Object.entries(r.out).forEach(([id,n])=>inventory[id]=(inventory[id]||0)+n);saveInventory();renderInventory('craft');message('ПРЕДМЕТ СОЗДАН')});return}
+ if(tab==='items'){host.innerHTML='<div class="inv-grid">'+Object.entries(itemDefs).map(([id,it])=>{const canPlace=(id in placeableItems)||id==='fishingRod',edible=id==='meat'||id==='fish',added=hotbarSlots.includes(id);return `<div class="inv-item" ${(canPlace||edible)?`data-${edible?'eat':'hotitem'}="${id}" role="button" tabindex="0" style="cursor:pointer;border:2px solid ${added?'#9bd66b':'#ffffff35'}"`:''}><span>${it.e} ${it.n}</span><b>×${inventory[id]||0}${edible?' · Нажми, чтобы съесть':canPlace?(added?' · В хот-баре':' · Нажми, чтобы добавить'):''}</b></div>`}).join('')+'</div>';host.querySelectorAll('[data-hotitem]').forEach(el=>{const act=()=>toggleHotbarItem(el.dataset.hotitem);el.onclick=act;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});host.querySelectorAll('[data-eat]').forEach(el=>{const act=()=>eatFood(el.dataset.eat);el.onclick=act;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});return}
+ if(tab==='craft'||tab==='bench'){const list=tab==='craft'?basicRecipes:benchRecipes;if(tab==='bench'&&inventory.workbench<1){host.innerHTML='<p>Сначала создай верстак в инвентаре, затем он появится здесь.</p>';return}host.innerHTML='<div class="craft-scroll">'+list.map(r=>`<div class="recipe"><span>${r.emoji} <b>${r.name}</b><br><small>Нужно: ${Object.entries(r.cost).map(([id,n])=>`${itemDefs[id].n} ×${n}`).join(', ')}</small></span><button data-craft="${r.id}">Создать</button></div>`).join('')+'</div>';host.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const r=[...basicRecipes,...benchRecipes].find(x=>x.id===b.dataset.craft);if(!spend(r.cost)){message('НЕ ХВАТАЕТ РЕСУРСОВ');return}Object.entries(r.out).forEach(([id,n])=>inventory[id]=(inventory[id]||0)+n);saveInventory();renderInventory(tab);message('ПРЕДМЕТ СОЗДАН')});return}
  host.innerHTML=`<div class="inv-grid">${[['tool','pickaxe','⛏️ Кирка'],['weapon','sword','⚔️ Меч'],['armor','helmet','🪖 Шлем'],['armor','chest','🥋 Нагрудник'],['armor','boots','🥾 Ботинки']].map(([slot,id,label])=>`<div class="inv-item"><span>${label}<br><small>${inventory[id]||0} шт.</small></span><button data-equip="${id}" style="width:auto;margin:0;padding:7px">${slot==='armor'?'Надеть':'Взять'}</button></div>`).join('')}</div><p>Инструмент: ${equipped.tool==='pickaxe'?'Каменная кирка':'Рука'} · Оружие: ${equipped.weapon==='sword'?'Каменный меч':'нет'} · Броня: ${equipped.armor.map(x=>itemDefs[x].n).join(', ')||'нет'}</p>`;
  host.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{const id=b.dataset.equip;if(!(inventory[id]>0)){message('СНАЧАЛА СОЗДАЙ ПРЕДМЕТ');return}if(id==='pickaxe')equipped.tool=id;else if(id==='sword')equipped.weapon=id;else if(!equipped.armor.includes(id))equipped.armor.push(id);renderInventory('gear');message('ЭКИПИРОВКА ОБНОВЛЕНА')});
 }
@@ -445,12 +501,15 @@ function connectOnline(){
  if(!url){setNetStatus('● Укажи адрес сервера');return}
  try{socket=new WebSocket(url)}catch(e){setNetStatus('● Ошибка адреса сервера');return}
  setNetStatus('● Подключение...');
- socket.addEventListener('open',()=>{setNetStatus('● Подключено');chatEl.style.display='block';sendNet({type:'join',name:playerName||'Игрок'});});
+ socket.addEventListener('open',()=>{setNetStatus('● Подключено');chatEl.style.display='block';sendNet({type:'join',name:playerName||'Игрок',skin:currentSkin,x:px,y:py,z:pz,yaw});});
  socket.addEventListener('message',ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}
   if(m.type==='welcome'){onlineId=m.id;world.clear();for(const [k,v] of (m.blocks||[]))world.set(k,v);remotePlayers.clear();for(const pl of (m.players||[]))if(pl.id!==onlineId)remotePlayers.set(pl.id,pl);}
   else if(m.type==='playerJoin'){if(m.player.id!==onlineId){remotePlayers.set(m.player.id,m.player);addChat('Сервер',`${m.player.name} присоединился`)}}
   else if(m.type==='playerLeave'){const pl=remotePlayers.get(m.id);if(pl)addChat('Сервер',`${pl.name} вышел`);remotePlayers.delete(m.id)}
-  else if(m.type==='players'){for(const pl of m.players||[])if(pl.id!==onlineId)remotePlayers.set(pl.id,pl);}
+  else if(m.type==='players'){for(const pl of m.players||[])if(pl.id!==onlineId)remotePlayers.set(pl.id,{...remotePlayers.get(pl.id),...pl});}
+  else if(m.type==='playerMove'){if(m.player&&m.player.id!==onlineId)remotePlayers.set(m.player.id,{...remotePlayers.get(m.player.id),...m.player});}
+  else if(m.type==='playerAttack'){if(m.id!==onlineId)addChat('⚔️',`${m.name||'Игрок'} атакует!`)}
+  else if(m.type==='playerHit'){if(m.target===onlineId){message('ТЕБЯ УДАРИЛИ!');}}
   else if(m.type==='block'){world.set(m.key,m.value);}
   else if(m.type==='chat'){addChat(m.name,m.text)}
   else if(m.type==='error'){addChat('Сервер',m.message)}
@@ -463,20 +522,90 @@ document.getElementById('chatInput').addEventListener('keydown',e=>e.stopPropaga
 const WORLD_MIN_Y=-30,WORLD_MAX_Y=40;
 function hash(x,z){let n=Math.sin(x*127.1+z*311.7)*43758.5453;return n-Math.floor(n)}
 function hash3(x,y,z){let n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n)}
-function heightAt(x,z){return Math.max(4,Math.min(16,Math.floor(9+Math.sin(x*.085)*3.2+Math.cos(z*.073)*2.8+Math.sin((x+z)*.052)*2.2)))}
+function villageCenterAtCell(cx,cz){return hash(cx*41+7,cz*53-11)<=.55}
+function inVillageClearing(x,z){
+ const cellX=Math.floor(x/55),cellZ=Math.floor(z/55);
+ for(let vx=cellX-1;vx<=cellX+1;vx++)for(let vz=cellZ-1;vz<=cellZ+1;vz++){
+  if(!villageCenterAtCell(vx,vz))continue;
+  const cx=vx*55+27,cz=vz*55+27;
+  if(Math.hypot(x-cx,z-cz)<=20)return true;
+ }
+ return false;
+}
+function heightAt(x,z){
+ if(inVillageClearing(x,z))return 10;
+ return Math.max(4,Math.min(16,Math.floor(9+Math.sin(x*.085)*3.2+Math.cos(z*.073)*2.8+Math.sin((x+z)*.052)*2.2)));
+}
+function villageBlock(x,y,z){
+ const cellX=Math.floor(x/55),cellZ=Math.floor(z/55);
+ for(let vx=cellX-1;vx<=cellX+1;vx++)for(let vz=cellZ-1;vz<=cellZ+1;vz++){
+  if(!villageCenterAtCell(vx,vz))continue;
+  const cx=vx*55+27,cz=vz*55+27;
+  const houses=[[-10,-9],[10,-9],[-10,9],[10,9],[0,0]];
+  for(let hi=0;hi<houses.length;hi++){
+   const hx=cx+houses[hi][0],hz=cz+houses[hi][1],dx=x-hx,dz=z-hz;
+   if(Math.abs(dx)>4||Math.abs(dz)>4)continue;
+   const base=10;
+   // Oak-plank floor and cobblestone foundation.
+   if(y===base&&Math.abs(dx)<=3&&Math.abs(dz)<=3)return 2;
+   if(y===base+1&&Math.abs(dx)<=3&&Math.abs(dz)<=3)return 6;
+   // Cobblestone walls with glass windows and a centered wooden door.
+   if(y>=base+2&&y<=base+4&&(Math.abs(dx)===3||Math.abs(dz)===3)){
+    if(dz===3&&dx===0&&y<=base+3)return y===base+2?17:null;
+    if(((Math.abs(dx)===3&&dz===0)||(Math.abs(dz)===3&&dx===0))&&y===base+3)return 7;
+    return (y===base+2&&((dx+dz+hi)%3===0))?3:2;
+   }
+   // Stepped red/brown roof, wider at the bottom and narrowing toward ridge.
+   if(y===base+5&&Math.abs(dx)<=3&&Math.abs(dz)<=3)return 5;
+   if(y===base+6&&Math.abs(dx)<=2&&Math.abs(dz)<=3)return 5;
+   if(y===base+7&&Math.abs(dx)<=1&&Math.abs(dz)<=3)return 5;
+  }
+  // Gravel paths leading from the central square to each cottage.
+  if((Math.abs(x-cx)<=1&&Math.abs(z-cz)<=16)||(Math.abs(z-cz)<=1&&Math.abs(x-cx)<=16))if(y===10)return 4;
+  // Small village well in the central square.
+  const wx=x-cx,wz=z-cz;
+  if(Math.abs(wx)<=2&&Math.abs(wz)<=2){
+   if(y===10&&Math.max(Math.abs(wx),Math.abs(wz))<=2)return 2;
+   if(y===11&&Math.max(Math.abs(wx),Math.abs(wz))===2)return 2;
+   if(y===11&&wx===0&&wz===0)return 15;
+   if(y===14&&Math.abs(wx)<=2&&Math.abs(wz)<=2&&(Math.abs(wx)===2||Math.abs(wz)===2))return 3;
+  }
+  // Small fenced crop plots with water in the middle.
+  for(const [fx,fz] of [[-16,0],[16,0],[0,-16],[0,16]]){
+   const ax=x-(cx+fx),az=z-(cz+fz);
+   if(Math.abs(ax)<=3&&Math.abs(az)<=3){
+    if(y===10&&Math.abs(ax)<=2&&Math.abs(az)<=2)return (ax===0&&az===0)?15:4;
+    if(y===11&&(Math.abs(ax)===3||Math.abs(az)===3))return 3;
+   }
+  }
+ }
+ return undefined;
+}
 function get(x,y,z){
  let k=key(x,y,z);if(world.has(k))return world.get(k);
+ const village=villageBlock(x,y,z);if(village!==undefined)return village;
  if(y<WORLD_MIN_Y||y>WORLD_MAX_Y)return null;
  if(y===WORLD_MIN_Y)return 14;
  // Trees only occupy a few blocks above the surface; skip their costly
  // neighborhood checks for underground blocks.
  const surface=heightAt(x,z);
- if(y>=surface+1&&y<=surface+4){
-   for(let ox=x-1;ox<=x+1;ox++)for(let oz=z-1;oz<=z+1;oz++){
-     if(x===ox&&z===oz&&hash(ox*7,oz*9)>.94&&y<=surface+3)return 3;
+ // Several deterministic lakes are distributed throughout the world.
+ const cellX=Math.floor(x/32),cellZ=Math.floor(z/32);
+ for(let lx=cellX-1;lx<=cellX+1;lx++)for(let lz=cellZ-1;lz<=cellZ+1;lz++){
+   if(hash(lx*17+5,lz*23-9)>.48){
+     const cx=lx*32+7+Math.floor(hash(lx*31,lz*13)*18),cz=lz*32+7+Math.floor(hash(lx*11+4,lz*29)*18);
+     const radius=4.5+hash(lx*7-3,lz*19+2)*2.8,dist=Math.hypot(x-cx,z-cz);
+     if(dist<radius){if(y>8)return null;if(y===8)return 15;if(y>=6)return 4;}
    }
+ }
+ if(y>=surface+1&&y<=surface+5&&!inVillageClearing(x,z)){
    for(let ox=x-1;ox<=x+1;ox++)for(let oz=z-1;oz<=z+1;oz++){
-     if(hash(ox*7,oz*9)>.94){const th=heightAt(ox,oz);if(y>=th+3&&y<=th+4&&hash(x+y,z)>.16)return 0;}
+     if(x===ox&&z===oz&&hash(ox*7,oz*9)>.975&&y<=surface+3)return 3;
+   }
+   for(let ox=x-2;ox<=x+2;ox++)for(let oz=z-2;oz<=z+2;oz++){
+     if(hash(ox*7,oz*9)>.975){const th=heightAt(ox,oz),dx=Math.abs(x-ox),dz=Math.abs(z-oz);
+       if(y>=th+3&&y<=th+5&&dx<=1&&dz<=1&&dx+dz<=2)return 16;
+     }
    }
  }
  const h=heightAt(x,z);if(y>h)return null;
@@ -492,7 +621,15 @@ function get(x,y,z){
  return 2;
 }
 function setBlock(x,y,z,t){world.set(key(x,y,z),t)}
-function solid(x,y,z){return get(x,y,z)!==null}
+function solid(x,y,z){
+ const t=get(x,y,z),k=key(x,y,z);
+ // Открытая дверь состоит из двух половин: обе должны быть проходимыми,
+ // даже если набор открытых ключей содержит только соседнюю половину.
+ if(t===17&&(openedBlocks.has(k)||openedBlocks.has(key(x,y-1,z))||openedBlocks.has(key(x,y+1,z))))return false;
+ // Открытый люк полностью убирается из столкновений.
+ if(t===18&&openedBlocks.has(k))return false;
+ return t!==null&&t!==15;
+}
 function resize(){const quality=Math.min(devicePixelRatio,1.0);W=canvas.width=Math.floor(innerWidth*quality);H=canvas.height=Math.floor(innerHeight*quality);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.imageSmoothingEnabled=false}
 addEventListener('resize',resize);resize();
 function cameraPoint(wx,wy,wz){
@@ -519,7 +656,19 @@ function projectFace(vertices){
  return out.length>=3?out.map(projectCamera):null;
 }
 function face(points,color,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();ctx.globalAlpha=1}
+function drawSpecialBlock(x,y,z,t){
+ const k=key(x,y,z),open=openedBlocks.has(k);let x0=x,y0=y,z0=z,x1=x+1,y1=y+1,z1=z+1,color=t===19?'#c8323e':'#9a6636';
+ if(t===19){y1=y+.48;color='#c82e3c';}
+ if(t===17){if(open){x0=x+.06;x1=x+.94;z0=z+.42;z1=z+.58;}else{ x0=x+.42;x1=x+.58;}}
+ if(t===18){if(open){y0=y+.02;y1=y+.98;x0=x+.02;x1=x+.98;z0=z+.43;z1=z+.57;}else{y1=y+.14;}}
+ const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+ const quads=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
+ const shades=['#75472d','#75472d','#694329','#805333','#c83a45','#713e2c'];
+ for(let i=0;i<quads.length;i++){const poly=projectFace(quads[i].map(j=>v[j]));if(poly){ctx.fillStyle=t===19&&i===4?'#d93643':shades[i];ctx.beginPath();poly.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();strokeFace(poly,'#3b2923')}}
+ if(t===17&&!open){const p=projectFace([[x+.5,y+.48,z+.39],[x+.5,y+.55,z+.39],[x+.5,y+.55,z+.43],[x+.5,y+.48,z+.43]]);if(p)strokeFace(p,'#e1bd63')}
+}
 function drawCube(x,y,z,t){
+ if(t===17||t===18||t===19){drawSpecialBlock(x,y,z,t);return}
  const typ=types[t]||types[0],edge='#263326b8';
  const point=(dx,dy,dz)=>[x+dx,y+dy,z+dz];
  const faces=[];
@@ -588,6 +737,27 @@ function getTexture(t){
    c.strokeStyle='#e2b879';c.lineWidth=1;
    for(let x=6;x<32;x+=11){c.beginPath();c.moveTo(x,0);c.lineTo(x+1,32);c.stroke()}
  }
+ if(t===5){
+   // Красно-коричневая кирпичная кладка для блоков пирамиды.
+   c.fillStyle='#a94f35';c.fillRect(0,0,32,32);
+   c.strokeStyle='#e2a080';c.lineWidth=2;
+   for(let y=0;y<32;y+=8){c.beginPath();c.moveTo(0,y);c.lineTo(32,y);c.stroke()}
+   for(let y=0;y<32;y+=16){c.beginPath();c.moveTo(8,y);c.lineTo(8,y+8);c.moveTo(24,y+8);c.lineTo(24,y+16);c.stroke()}
+   c.strokeStyle='#713323';c.lineWidth=1;c.strokeRect(0,0,32,32);
+ }
+ if(t===20){
+   // Distinct workbench wood grain and tool-mark pattern.
+   c.fillStyle='#a8753e';c.fillRect(0,0,32,32);
+   c.strokeStyle='#704522';c.lineWidth=2;
+   for(let y=5;y<32;y+=8){c.beginPath();c.moveTo(0,y);c.lineTo(32,y+1);c.stroke()}
+   c.strokeStyle='#d9ad70';c.lineWidth=1;
+   for(let y=2;y<32;y+=8){c.beginPath();c.moveTo(0,y);c.lineTo(32,y);c.stroke()}
+   c.fillStyle='#654329';c.fillRect(4,4,24,5);
+   c.fillStyle='#d8b27b';c.fillRect(6,5,20,2);
+   c.fillStyle='#51351f';c.fillRect(5,15,22,12);
+   c.fillStyle='#c18b50';c.fillRect(7,17,18,8);
+   c.fillStyle='#5c3c25';c.fillRect(14,19,4,4);
+ }
  textureCache[t]=tile;return tile;
 }
 function texturedFace(poly,base,x,y,z,t,faceId){
@@ -596,6 +766,7 @@ function texturedFace(poly,base,x,y,z,t,faceId){
  const minY=Math.max(0,Math.floor(Math.min(...poly.map(p=>p.y)))),maxY=Math.min(H,Math.ceil(Math.max(...poly.map(p=>p.y))));
  if(maxX<=minX||maxY<=minY)return;
  ctx.save();ctx.beginPath();poly.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.clip();
+ ctx.globalAlpha=t===7?.30:1;
  ctx.fillStyle=base;ctx.fillRect(minX,minY,maxX-minX,maxY-minY);
  const pattern=ctx.createPattern(getTexture(t),'repeat');
  if(pattern){
@@ -609,17 +780,28 @@ function texturedFace(poly,base,x,y,z,t,faceId){
        a.x, a.y
      ]));
    }
-   ctx.globalAlpha=t===2?.48:.48;
+   ctx.globalAlpha=t===7?.12:.48;
    ctx.fillStyle=pattern;
    ctx.fillRect(minX,minY,maxX-minX,maxY-minY);
  }
  ctx.globalAlpha=1;
+ if(t===7){ctx.strokeStyle='#d9fbff';ctx.lineWidth=Math.max(1,W/900);ctx.globalAlpha=.72;ctx.strokeRect(minX+1,minY+1,Math.max(0,maxX-minX-2),Math.max(0,maxY-minY-2));ctx.globalAlpha=1;}
  // The top of a log has growth rings; the sides keep a bark pattern.
  if(t===3&&faceId===2){
    const cx=(minX+maxX)/2,cy=(minY+maxY)/2,rad=Math.max(2,Math.min(maxX-minX,maxY-minY)*.18);
    ctx.strokeStyle='#704525';ctx.lineWidth=Math.max(1,W/700);ctx.globalAlpha=.9;
    for(let r=rad;r<rad*3.2;r+=rad*.8){ctx.beginPath();ctx.ellipse(cx,cy,r,r*.7,0,0,Math.PI*2);ctx.stroke()}
    ctx.globalAlpha=1;
+ }
+ if(t===20&&faceId===2){
+   // A clearly recognizable workbench top: framed 3x3 crafting grid and tool marks.
+   const x0=minX+(maxX-minX)*.16,y0=minY+(maxY-minY)*.16;
+   const ww=(maxX-minX)*.68,hh=(maxY-minY)*.68;
+   ctx.strokeStyle='#56391f';ctx.lineWidth=Math.max(1.5,W/650);ctx.globalAlpha=.95;
+   ctx.strokeRect(x0,y0,ww,hh);
+   ctx.beginPath();ctx.moveTo(x0+ww/3,y0);ctx.lineTo(x0+ww/3,y0+hh);ctx.moveTo(x0+ww*2/3,y0);ctx.lineTo(x0+ww*2/3,y0+hh);
+   ctx.moveTo(x0,y0+hh/3);ctx.lineTo(x0+ww,y0+hh/3);ctx.moveTo(x0,y0+hh*2/3);ctx.lineTo(x0+ww,y0+hh*2/3);ctx.stroke();
+   ctx.strokeStyle='#f0cb8c';ctx.lineWidth=Math.max(1,W/1000);ctx.beginPath();ctx.moveTo(minX+(maxX-minX)*.12,minY+(maxY-minY)*.83);ctx.lineTo(minX+(maxX-minX)*.34,minY+(maxY-minY)*.9);ctx.stroke();ctx.globalAlpha=1;
  }
  // Grass blocks get a distinct grassy lip over the dirt side.
  if(t===0&&faceId!==2){
@@ -638,45 +820,128 @@ function drawSky(){
  if(night){ctx.fillStyle='#f4f1d0';ctx.beginPath();ctx.arc(W*.78,H*.17,H*.027,0,Math.PI*2);ctx.fill();for(let i=0;i<45;i++){let x=(i*197+31)%W,y=(i*83+17)%(H*.42);ctx.fillStyle=i%3?'#ffffffaa':'#fff4bf';ctx.fillRect(x,y,2,2)}}
  else{ctx.fillStyle='#fff4ae';ctx.beginPath();ctx.arc(W*.78,H*.17,H*.035,0,Math.PI*2);ctx.fill();for(let i=0;i<8;i++){let x=((i*193-yaw*28)%(W+180)+W+180)%(W+180)-90,y=H*(.12+(i%3)*.07);ctx.fillStyle='#ffffffb8';ctx.fillRect(x,y,70,15);ctx.fillRect(x+15,y-12,32,28);ctx.fillRect(x+45,y-5,35,20)}}
 }
-function spawnMob(type,x,z){const ground=heightAt(x,z);mobs.push({id:++mobId,type,hp:type==='zombie'?4:3,x:x+.5,z:z+.5,y:ground+1,dir:Math.random()*Math.PI*2,turn:1+Math.random()*3,step:0})}
-function updateMobs(dt){
- worldClock+=dt;mobSpawnTimer-=dt;
- if(mobSpawnTimer<=0&&mobs.length<12){mobSpawnTimer=3.5;const a=Math.random()*Math.PI*2,r=7+Math.random()*9,x=Math.floor(px+Math.cos(a)*r),z=Math.floor(pz+Math.sin(a)*r);if(isNight())spawnMob('zombie',x,z);else spawnMob(['sheep','pig','cow'][Math.floor(Math.random()*3)],x,z)}
- for(const m of mobs){m.step-=dt;if(m.step<=0){m.step=1+Math.random()*2;m.dir=Math.random()*Math.PI*2}
-  let dx=Math.cos(m.dir),dz=Math.sin(m.dir),speed=.55;
-  if(m.type==='zombie'&&isNight()){dx=px-m.x;dz=pz-m.z;const len=Math.hypot(dx,dz)||1;dx/=len;dz/=len;speed=.85}
-  const nx=m.x+dx*speed*dt,nz=m.z+dz*speed*dt;if(Math.abs(nx-px)<24&&Math.abs(nz-pz)<24){m.x=nx;m.z=nz;m.y=heightAt(Math.floor(nx),Math.floor(nz))+1}
- }
- mobs=mobs.filter(m=>Math.hypot(m.x-px,m.z-pz)<28);
+function updateSurvival(dt){
+ hungerTimer+=dt;starveTimer+=dt;
+ if(hungerTimer>=18){hungerTimer=0;playerHunger=Math.max(0,playerHunger-1)}
+ if(playerHunger===0&&starveTimer>=5){starveTimer=0;playerHealth=Math.max(0,playerHealth-1);if(playerHealth===0){playerHealth=10;playerHunger=6;px=0;pz=0;py=heightAt(0,0)+2.6;message('ТЫ ВОЗРОДИЛСЯ')} }
+ document.getElementById('healthIcons').textContent='♥ '.repeat(playerHealth).trim();
+ document.getElementById('foodIcons').textContent='🍗 '.repeat(playerHunger).trim();
 }
-function drawMob(m){const p=cameraPoint(m.x,m.y+.65,m.z);if(p.z<.2||p.z>27)return;const q=projectCamera(p),scale=H*.75/p.z,w=scale*(m.type==='cow'?0.55:.4),h=scale*.72;
- const colors={sheep:'#e8e5d9',pig:'#e99b9b',cow:'#eee9dc',zombie:'#4f9b55'};ctx.save();ctx.fillStyle=colors[m.type]||'#fff';ctx.fillRect(q.x-w/2,q.y-h*.55,w,h*.62);
- ctx.fillStyle=m.type==='zombie'?'#69b96c':(m.type==='pig'?'#f0aaa9':colors[m.type]);ctx.fillRect(q.x+w*.18,q.y-h*.85,w*.42,h*.43);
- ctx.fillStyle='#30343a';ctx.fillRect(q.x-w*.32,q.y+h*.05,w*.12,h*.42);ctx.fillRect(q.x+w*.18,q.y+h*.05,w*.12,h*.42);ctx.fillRect(q.x-w*.34,q.y-h*.08,w*.12,h*.38);ctx.fillRect(q.x+w*.2,q.y-h*.08,w*.12,h*.38);
- if(m.type==='zombie'){ctx.fillStyle='#222';ctx.fillRect(q.x+w*.27,q.y-h*.68,Math.max(2,w*.07),Math.max(2,h*.05))}ctx.restore()}
+function damagePlayer(amount=1){const now=performance.now();if(now-lastPlayerDamage<750)return;lastPlayerDamage=now;playerHealth=Math.max(0,playerHealth-amount);document.getElementById('healthIcons').textContent='♥ '.repeat(playerHealth).trim();message('ЗОМБИ АТАКУЕТ! −'+amount+' ❤️');if(playerHealth<=0){playerHealth=10;playerHunger=Math.max(4,playerHunger);px=0;pz=0;py=heightAt(0,0)+2.6;message('ТЫ ПОГИБ И ВОЗРОДИЛСЯ')}}
+function eatFood(id){if(!(inventory[id]>0))return false;if(playerHunger>=10){message('ТЫ НЕ ГОЛОДЕН');return true}inventory[id]--;playerHunger=Math.min(10,playerHunger+(id==='meat'?3:2));saveInventory();renderInventory('items');document.getElementById('foodIcons').textContent='🍗 '.repeat(playerHunger).trim();message('ТЫ ПОЕЛ');return true}
+function mobLoot(type){if(type==='zombie')return;const amount=type==='cow'?2:1;addItem('meat',amount);message('🥩 ВЫПАЛО МЯСО ×'+amount)}
+function spawnMob(type,x,z){const ground=heightAt(x,z);mobs.push({id:++mobId,type,hp:type==='zombie'?4:3,x:x+.5,z:z+.5,y:ground+1,dir:Math.random()*Math.PI*2,turn:1+Math.random()*3,step:0,burn:0,attackCooldown:0})}
+function mobBlocked(x,z){
+ const feet=Math.floor(heightAt(Math.floor(x),Math.floor(z))+0.02);
+ const head=feet+1;
+ for(const ox of [-.24,.24])for(const oz of [-.24,.24]){
+  const bx=Math.floor(x+ox),bz=Math.floor(z+oz);
+  if(solid(bx,feet,bz)||solid(bx,head,bz))return true;
+ }
+ return false;
+}
+function removeExpiredPyramids(){
+ nightPyramids=nightPyramids.filter(p=>{
+  if(nightNumber<p.expiresAtNight)return true;
+  for(const b of p.blocks){const k=key(b.x,b.y,b.z);if(b.hadOverride)world.set(k,b.previous);else world.delete(k)}
+  message('🧱 СТАРАЯ ПИРАМИДА ИСЧЕЗЛА');return false;
+ });
+}
+function spawnNightPyramid(){
+ if(Math.random()>=0.20)return;
+ // Центр стоит позади игрока так, чтобы ближайшая грань была примерно в трёх блоках.
+ const backX=Math.sin(yaw),backZ=-Math.cos(yaw);
+ const cx=Math.round(px+backX*17),cz=Math.round(pz+backZ*17);
+ const baseY=Math.floor(py-1.6);
+ const blocks=[];
+ // Ступенчатая пирамида: 15 уровней, основание 29×29, вершина 1×1.
+ for(let level=0;level<15;level++){
+  const half=14-level;
+  for(let dx=-half;dx<=half;dx++)for(let dz=-half;dz<=half;dz++){
+   // Полная кирпичная масса делает силуэт пирамиды цельным.
+   const x=cx+dx,y=baseY+level,z=cz+dz,k=key(x,y,z);
+   blocks.push({x,y,z,hadOverride:world.has(k),previous:world.get(k)});
+   world.set(k,5);
+  }
+ }
+ nightPyramids.push({blocks,expiresAtNight:nightNumber+3});
+ message('🧱 НОЧЬЮ ПОЗАДИ ТЕБЯ ПОЯВИЛАСЬ КИРПИЧНАЯ ПИРАМИДА!');
+}
+function updateMobs(dt){
+ const wasNight=isNight();worldClock+=dt;
+ if(!wasNight&&isNight()){
+  nightNumber++;removeExpiredPyramids();spawnNightPyramid();
+ }
+ mobSpawnTimer-=dt;
+ if(mobSpawnTimer<=0&&mobs.length<8){mobSpawnTimer=3.5;const a=Math.random()*Math.PI*2,r=7+Math.random()*9,x=Math.floor(px+Math.cos(a)*r),z=Math.floor(pz+Math.sin(a)*r);if(isNight())spawnMob('zombie',x,z);else spawnMob(['sheep','pig','cow'][Math.floor(Math.random()*3)],x,z)}
+ for(const m of mobs){
+  m.step-=dt;m.attackCooldown=Math.max(0,(m.attackCooldown||0)-dt);
+  let dx=Math.cos(m.dir),dz=Math.sin(m.dir),speed=.55;
+  if(m.type==='zombie'){
+   const vx=px-m.x,vz=pz-m.z,dist=Math.hypot(vx,vz)||1;
+   // Зомби замечает игрока в радиусе 16 блоков, если между ними нет стены.
+   if(dist<16&&hasLineOfSight(m.x,m.y+.5,m.z,px,py-.8,pz)){dx=vx/dist;dz=vz/dist;speed=1.35;}
+   if(dist<1.28&&m.attackCooldown<=0){damagePlayer(1);m.attackCooldown=1.15;}
+   if(!isNight()){
+    const ground=heightAt(Math.floor(m.x),Math.floor(m.z));let covered=false;
+    for(let yy=ground+2;yy<=WORLD_MAX_Y;yy++){if(solid(Math.floor(m.x),yy,Math.floor(m.z))){covered=true;break}}
+    if(!covered){m.burn=(m.burn||0)+dt;if(m.burn>1){m.hp-=dt*1.1;m.burn=0;m.onFire=true}}else{m.burn=0;m.onFire=false}
+   }
+  }else if(m.step<=0){m.step=1+Math.random()*2;m.dir=Math.random()*Math.PI*2}
+  const nx=m.x+dx*speed*dt,nz=m.z+dz*speed*dt;
+  if(Math.abs(nx-px)<24&&Math.abs(nz-pz)<24){if(!mobBlocked(nx,m.z))m.x=nx;else m.dir+=Math.PI*.65;if(!mobBlocked(m.x,nz))m.z=nz;else m.dir-=Math.PI*.55;m.y=heightAt(Math.floor(m.x),Math.floor(m.z))+1;}
+ }
+ mobs=mobs.filter(m=>{if(m.hp<=0){mobLoot(m.type);return false}return Math.hypot(m.x-px,m.z-pz)<34});
+}
+function hasLineOfSight(x1,y1,z1,x2,y2,z2){const dx=x2-x1,dy=y2-y1,dz=z2-z1,steps=Math.ceil(Math.hypot(dx,dy,dz)*4);for(let i=1;i<steps;i++){const t=i/steps;if(solid(Math.floor(x1+dx*t),Math.floor(y1+dy*t),Math.floor(z1+dz*t)))return false}return true}
+function mobVisibleFromCamera(m){const distance=cameraMode==='third'?4.5:0,cx=px+Math.sin(yaw)*distance,cy=py+(cameraMode==='third'?1.15:-.12),cz=pz-Math.cos(yaw)*distance;return hasLineOfSight(cx,cy,cz,m.x,m.y+.55,m.z)}
+function drawMob(m){
+ const p=cameraPoint(m.x,m.y+.65,m.z);if(p.z<.2||p.z>36)return;const q=projectCamera(p),scale=H*.75/p.z,w=scale*(m.type==='cow'?.58:.43),h=scale*.76;
+ const colors={sheep:'#e8e5d9',pig:'#e99b9b',cow:'#eee9dc',zombie:'#4f9b55'},front=colors[m.type]||'#ddd';
+ function mobCube(cx,cy,cw,ch,f,s,t){ctx.fillStyle=s;ctx.beginPath();ctx.moveTo(cx+cw*.34,cy);ctx.lineTo(cx+cw*.5,cy-ch*.1);ctx.lineTo(cx+cw*.5,cy+ch*.8);ctx.lineTo(cx+cw*.34,cy+ch);ctx.closePath();ctx.fill();ctx.fillStyle=t;ctx.beginPath();ctx.moveTo(cx-cw*.5,cy-ch*.1);ctx.lineTo(cx+cw*.34,cy-ch*.1);ctx.lineTo(cx+cw*.5,cy);ctx.lineTo(cx-cw*.34,cy+ch*.1);ctx.closePath();ctx.fill();ctx.fillStyle=f;ctx.fillRect(cx-cw*.5,cy,cw*.84,ch)}
+ ctx.save();mobCube(q.x,q.y-h*.42,w,h*.48,front,'#555b54','#c9c8b7');mobCube(q.x+w*.27,q.y-h*.82,w*.43,h*.38,m.type==='zombie'?'#69b96c':front,'#555b54','#ddd8c9');
+ for(const side of [-1,1]){mobCube(q.x+side*w*.27,q.y+h*.02,w*.18,h*.34,'#343a36','#222a27','#73786f');mobCube(q.x+side*w*.47,q.y-h*.37,w*.16,h*.34,front,'#555b54','#d4d0c4')}
+ if(m.type==='cow'){ctx.fillStyle='#55463c';ctx.fillRect(q.x-w*.18,q.y-h*.35,w*.16,h*.15);ctx.fillRect(q.x+w*.08,q.y-h*.18,w*.13,h*.12)}
+ if(m.type==='pig'){ctx.fillStyle='#b96770';ctx.fillRect(q.x+w*.4,q.y-h*.68,w*.09,h*.08)}
+ if(m.type==='zombie'){ctx.fillStyle='#202a22';ctx.fillRect(q.x+w*.34,q.y-h*.69,Math.max(2,w*.07),Math.max(2,h*.05));if(m.onFire){ctx.fillStyle='#ff9d22';ctx.fillRect(q.x-w*.28,q.y-h*.95,w*.18,h*.28)}}ctx.restore()
+}
 function drawPlayer(){if(cameraMode==='first')return;const p=cameraPoint(px,py-.75,pz);if(p.z<.2)return;const q=projectCamera(p),scale=H*.75/p.z,w=scale*.42,h=scale*.95;ctx.save();ctx.fillStyle=skinPalette[currentSkin]?.[0]||'#b97853';ctx.fillRect(q.x-w*.28,q.y-h*.92,w*.56,h*.28);if(equipped.armor.includes('helmet')){ctx.fillStyle='#9da7ad';ctx.fillRect(q.x-w*.31,q.y-h*.98,w*.62,h*.25);ctx.fillStyle='#d5dde0';ctx.fillRect(q.x-w*.24,q.y-h*.98,w*.48,h*.07)}ctx.fillStyle=equipped.armor.includes('chest')?'#8a969d':'#4777ad';ctx.fillRect(q.x-w*.38,q.y-h*.64,w*.76,h*.48);if(equipped.armor.includes('boots')){ctx.fillStyle='#b8a16c';ctx.fillRect(q.x-w*.36,q.y-h*.18,w*.31,h*.42);ctx.fillRect(q.x+w*.05,q.y-h*.18,w*.31,h*.42)}else{ctx.fillStyle='#34495e';ctx.fillRect(q.x-w*.34,q.y-h*.18,w*.27,h*.42);ctx.fillRect(q.x+w*.07,q.y-h*.18,w*.27,h*.42)}if(equipped.weapon==='sword'){ctx.strokeStyle='#dce8ee';ctx.lineWidth=Math.max(2,scale*.055);ctx.beginPath();ctx.moveTo(q.x+w*.32,q.y-h*.35);ctx.lineTo(q.x+w*.68,q.y-h*.82);ctx.stroke();ctx.strokeStyle='#8a5a32';ctx.lineWidth=Math.max(3,scale*.07);ctx.beginPath();ctx.moveTo(q.x+w*.28,q.y-h*.37);ctx.lineTo(q.x+w*.43,q.y-h*.48);ctx.stroke()}ctx.restore()}
+function drawBlockyAvatar(x,y,z,skin,name,isRemote=true){
+ const p=cameraPoint(x,y-0.75,z);if(p.z<0.2||p.z>36)return;const q=projectCamera(p),scale=H*.75/p.z,w=scale*.44,h=scale*.98;
+ const palette=skinPalette[skin]||skinPalette.classic,shirt=skinClothes[skin]||'#4777ad';
+ function cube(cx,cy,cw,ch,front,side,top){ctx.fillStyle=side;ctx.beginPath();ctx.moveTo(cx+cw*.34,cy);ctx.lineTo(cx+cw*.5,cy-ch*.08);ctx.lineTo(cx+cw*.5,cy+ch*.82);ctx.lineTo(cx+cw*.34,cy+ch);ctx.closePath();ctx.fill();ctx.fillStyle=top;ctx.beginPath();ctx.moveTo(cx-cw*.5,cy-ch*.08);ctx.lineTo(cx+cw*.34,cy-ch*.08);ctx.lineTo(cx+cw*.5,cy);ctx.lineTo(cx-cw*.34,cy+ch*.08);ctx.closePath();ctx.fill();ctx.fillStyle=front;ctx.fillRect(cx-cw*.5,cy,cw*.84,ch)}
+ ctx.save();cube(q.x,q.y-h*.9,w*.5,h*.25,palette[0],'#70452f',palette[1]);cube(q.x,q.y-h*.62,w*.72,h*.42,shirt,'#263f60','#7196c2');cube(q.x-w*.19,q.y-h*.2,w*.23,h*.38,'#34495e','#202e3a','#647788');cube(q.x+w*.13,q.y-h*.2,w*.23,h*.38,'#34495e','#202e3a','#647788');cube(q.x-w*.48,q.y-h*.59,w*.2,h*.39,palette[0],'#754b36',palette[1]);cube(q.x+w*.39,q.y-h*.59,w*.2,h*.39,palette[0],'#754b36',palette[1]);
+ ctx.fillStyle='#fff';ctx.font=`${Math.max(9,scale*.12)}px system-ui`;ctx.textAlign='center';ctx.fillText(String(name||'Игрок').slice(0,16),q.x,q.y-h*1.04);ctx.restore();
+}
+function drawRemotePlayers(){for(const pl of remotePlayers.values()){if(!Number.isFinite(pl.x)||!Number.isFinite(pl.z))continue;drawBlockyAvatar(pl.x,Number(pl.y)||py,pl.z,pl.skin,pl.name,true)}}
 function render(){drawSky();
  // distant terrain bands
  let horizon=H*.53+pitch*H*.15;ctx.fillStyle='#7fae6c';ctx.fillRect(0,horizon,W,H-horizon);
- const range=10, cx=Math.floor(px),cz=Math.floor(pz),items=[];
+ const range=11, cx=Math.floor(px),cz=Math.floor(pz),items=[];
  for(let x=cx-range;x<=cx+range;x++)for(let z=cz-range;z<=cz+range;z++){
    const h=heightAt(x,z);
    // Deep layers are fully buried in this solid terrain. Drawing the top 11
    // layers is enough to show slopes, tree bases and exposed ore near cliffs.
-   for(let y=Math.max(WORLD_MIN_Y,h-10);y<=Math.min(WORLD_MAX_Y,h+5);y++){
+   for(let y=Math.max(WORLD_MIN_Y,h-7);y<=Math.min(WORLD_MAX_Y,Math.max(h+5,Math.floor(py)+15));y++){
      const t=get(x,y,z);if(t===null)continue;
-     const p=cameraPoint(x,y,z);if(p.z>0.12&&p.z<range+3)items.push({x,y,z,t,dist:p.z});
+     const p=cameraPoint(x,y,z);if(p.z>0.12&&p.z<range+5)items.push({x,y,z,t,dist:p.z});
    }
  }
  items.sort((a,b)=>b.dist-a.dist);for(const it of items)drawCube(it.x,it.y,it.z,it.t);
  if(isNight()){ctx.fillStyle='rgba(4,9,25,.36)';ctx.fillRect(0,0,W,H)}
- for(const m of mobs)drawMob(m);drawPlayer();if(cameraMode==='first'&&equipped.weapon==='sword'){ctx.save();ctx.translate(W*.78,H*.82);ctx.rotate(-.48);ctx.fillStyle='#dce8ee';ctx.fillRect(-5,-H*.22,10,H*.22);ctx.fillStyle='#8a5a32';ctx.fillRect(-H*.012,-H*.025,H*.024,H*.07);ctx.restore()}
+ for(const m of mobs)if(mobVisibleFromCamera(m))drawMob(m);drawRemotePlayers();drawPlayer();if(cameraMode==='first'&&equipped.weapon==='sword'){ctx.save();ctx.translate(W*.78,H*.82);ctx.rotate(-.48);ctx.fillStyle='#dce8ee';ctx.fillRect(-5,-H*.22,10,H*.22);ctx.fillStyle='#8a5a32';ctx.fillRect(-H*.012,-H*.025,H*.024,H*.07);ctx.restore()}
  document.getElementById('coords').textContent=`X ${Math.floor(px)} · Z ${Math.floor(pz)}`;
 }
 function drawHand(){let sx=W*.77,sy=H*1.04;ctx.save();ctx.translate(sx,sy);ctx.rotate(-.16);ctx.fillStyle=skinPalette[currentSkin]?.[0]||skinPalette.classic[0];ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.035,-H*.17);ctx.lineTo(W*.095,-H*.22);ctx.lineTo(W*.13,-H*.18);ctx.lineTo(W*.16,0);ctx.closePath();ctx.fill();ctx.fillStyle=skinPalette[currentSkin]?.[1]||skinPalette.classic[1];ctx.fillRect(W*.045,-H*.16,W*.075,H*.11);
  if(selected===3){ctx.fillStyle='#704526';ctx.fillRect(-W*.008,-H*.22,W*.026,H*.23);ctx.fillStyle='#b27a44';ctx.fillRect(-W*.008,-H*.22,W*.026,H*.025)}
+ if(hotbarSlots[selected]==='bow'){ctx.strokeStyle='#8b552c';ctx.lineWidth=Math.max(4,W*.009);ctx.beginPath();ctx.arc(W*.075,-H*.13,H*.105,-1.15,1.15);ctx.stroke();ctx.strokeStyle='#ddd';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W*.16,-H*.22);ctx.lineTo(W*.16,-H*.035);ctx.stroke();ctx.strokeStyle='#c9a36b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.16,-H*.13);ctx.lineTo(W*.235,-H*.13);ctx.stroke()}
+ if(hotbarSlots[selected]==='pistol'){ctx.fillStyle='#444';ctx.fillRect(W*.08,-H*.22,W*.095,H*.055);ctx.fillStyle='#777';ctx.fillRect(W*.15,-H*.205,W*.045,H*.025);ctx.fillStyle='#65452f';ctx.fillRect(W*.105,-H*.17,W*.035,H*.09)}
+ if(hotbarSlots[selected]==='fishingRod'){ctx.strokeStyle='#9b6737';ctx.lineWidth=Math.max(3,W*.006);ctx.beginPath();ctx.moveTo(W*.025,-H*.04);ctx.lineTo(W*.105,-H*.28);ctx.stroke();ctx.strokeStyle='#ddd';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W*.105,-H*.28);ctx.lineTo(W*.14,-H*.02);ctx.stroke()}
  ctx.restore()}
-const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.code.startsWith('Digit'))choose(+e.code.slice(5)-1);if(e.code==='Space'&&onGround){vy=5.8;onGround=false}if(e.code==='Escape'&&running){document.exitPointerLock?.();showMenu()}});
+const keys={};
+function canPlayerJump(){const x=Math.floor(px),z=Math.floor(pz);return !solid(x,Math.floor(py+1.15),z)&&!solid(x,Math.floor(py+2.05),z)}
+function tryPlayerJump(){if(running&&onGround&&canPlayerJump()){vy=5.8;onGround=false}else if(running&&onGround&&!canPlayerJump()){message('НАД ГОЛОВОЙ БЛОК!')}}
+addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.code.startsWith('Digit'))choose(+e.code.slice(5)-1);if(e.code==='Space')tryPlayerJump();if(e.code==='Escape'&&running){document.exitPointerLock?.();showMenu()}});
 addEventListener('keyup',e=>keys[e.code]=false);
 function choose(i){if(i>=0&&i<9){selected=i;drawHotbar()}}
 document.querySelectorAll('.slot').forEach(el=>{el.addEventListener('click',e=>{e.stopPropagation();choose(+el.dataset.i)});el.addEventListener('pointerdown',e=>e.stopPropagation())});
@@ -698,11 +963,96 @@ function targetBlock(){
  return null;
 }
 let lastAction=0;
-canvas.addEventListener('mousedown',e=>{if(!running)return;if(e.button===0){if(equipped.weapon==='sword')attackMob();else startMining()}if(e.button===2)placeBlock()});
+canvas.addEventListener('mousedown',e=>{if(!running)return;if(e.button===0){if(hotbarSlots[selected]==='fishingRod')castFishingRod();else if(hotbarSlots[selected]==='pistol')shootPistol();else if(hotbarSlots[selected]==='bow')shootBow();else if(equipped.weapon==='sword')attackMob();else startMining()}if(e.button===2)placeBlock()});
 window.addEventListener('mouseup',stopMining);canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function message(s){let el=document.getElementById('centerMsg');el.textContent=s;el.style.opacity=1;clearTimeout(message.timer);message.timer=setTimeout(()=>el.style.opacity=0,900)}
+let fishingCastId=0;
+function castFishingRod(){
+ if(!running)return;
+ if(hotbarSlots[selected]!=='fishingRod'||(inventory.fishingRod||0)<1){message('ВОЗЬМИ УДОЧКУ В ХОТ-БАР');return}
+ let water=null;
+ for(let d=.25;d<7;d+=.08){
+  const x=Math.floor(px-Math.sin(yaw)*Math.cos(pitch)*d),z=Math.floor(pz+Math.cos(yaw)*Math.cos(pitch)*d),y=Math.floor(py-Math.sin(pitch)*d-.15);
+  if(get(x,y,z)===15){water={x,y,z};break}
+ }
+ if(!water){message('НАВЕДИСЬ УДОЧКОЙ НА ВОДУ');return}
+ const cast=++fishingCastId;message('🎣 ЗАКИНУЛ УДОЧКУ... ЖДИ КЛЁВА');
+ setTimeout(()=>{if(cast!==fishingCastId||!running)return;const amount=Math.random()<.18?2:1;addItem('fish',amount);message('🐟 ПОЙМАНА РЫБА ×'+amount)},1800+Math.random()*2200);
+}
+let lastPistolShot=0;
+function shootPistol(){
+ const now=performance.now();if(now-lastPistolShot<320)return;lastPistolShot=now;
+ let best=null,bestDist=18;
+ for(const m of mobs){const dx=m.x-px,dz=m.z-pz,dist=Math.hypot(dx,dz);if(dist>bestDist)continue;
+  const facing=(-Math.sin(yaw)*dx+Math.cos(yaw)*dz)/(dist||1);
+  if(facing<.88)continue;
+  const side=Math.abs(Math.cos(yaw)*dx+Math.sin(yaw)*dz);
+  if(side>Math.max(.35,dist*.075))continue;
+  best=m;bestDist=dist;
+ }
+ if(best){best.hp=(best.hp??(best.type==='zombie'?4:3))-3;if(best.hp<=0){const kind=best.type;mobs=mobs.filter(m=>m!==best);mobLoot(kind);message(kind==='zombie'?'ЗОМБИ УБИТ':'ПОПАДАНИЕ!')}else message('ПОПАДАНИЕ!')}
+ else message('ВЫСТРЕЛ');
+}
+let lastBowShot=0;
+function shootBow(){
+ if(!running)return;
+ if(hotbarSlots[selected]!=='bow'||(inventory.bow||0)<1){message('СОЗДАЙ ЛУК И ДОБАВЬ В ХОТ-БАР');return}
+ if((inventory.arrow||0)<1){message('НЕТ СТРЕЛ! СОЗДАЙ ИХ НА ВЕРСТАКЕ');return}
+ const now=performance.now();if(now-lastBowShot<520)return;lastBowShot=now;
+ inventory.arrow--;saveInventory();renderInventory();
+ let best=null,bestDist=24;
+ for(const m of mobs){const dx=m.x-px,dz=m.z-pz,dist=Math.hypot(dx,dz);if(dist>bestDist)continue;
+  const facing=(-Math.sin(yaw)*dx+Math.cos(yaw)*dz)/(dist||1);if(facing<.94)continue;
+  const side=Math.abs(Math.cos(yaw)*dx+Math.sin(yaw)*dz);if(side>Math.max(.28,dist*.045))continue;
+  best=m;bestDist=dist;
+ }
+ if(best){best.hp=(best.hp??(best.type==='zombie'?4:3))-4;if(best.hp<=0){const kind=best.type;mobs=mobs.filter(m=>m!==best);mobLoot(kind);message(kind==='zombie'?'🏹 ЗОМБИ УБИТ':'🏹 ПОПАДАНИЕ! МОБ УБИТ')}else message('🏹 ПОПАДАНИЕ!')}
+ else message('🏹 СТРЕЛА ВЫПУЩЕНА');
+}
+function interact(){
+ if(!running)return;
+ // Ищем специальные блоки даже в открытом состоянии: они не твёрдые,
+ // поэтому обычный targetBlock() намеренно пропускает их.
+ let hit=null;
+ for(let d=.25;d<5;d+=.04){
+  const x=Math.floor(px-Math.sin(yaw)*Math.cos(pitch)*d),
+        z=Math.floor(pz+Math.cos(yaw)*Math.cos(pitch)*d),
+        y=Math.floor(py-Math.sin(pitch)*d-.15),t=get(x,y,z);
+  if(t===17||t===18||t===19){hit={x,y,z};break}
+  if(solid(x,y,z))break;
+ }
+ if(hit){
+  const bt=get(hit.x,hit.y,hit.z);
+  if(bt===17||bt===18){
+   const k=key(hit.x,hit.y,hit.z),isOpen=openedBlocks.has(k)||(bt===17&&(openedBlocks.has(key(hit.x,hit.y-1,hit.z))||openedBlocks.has(key(hit.x,hit.y+1,hit.z))));
+   if(isOpen)openedBlocks.delete(k);else openedBlocks.add(k);
+   // Дверь состоит из двух блоков — переключаем обе половины.
+   if(bt===17){const otherY=get(hit.x,hit.y+1,hit.z)===17?hit.y+1:hit.y-1;const other=key(hit.x,otherY,hit.z);if(isOpen)openedBlocks.delete(other);else openedBlocks.add(other)}
+   message(bt===17?(isOpen?'ДВЕРЬ ЗАКРЫТА':'ДВЕРЬ ОТКРЫТА'):(isOpen?'ЛЮК ЗАКРЫТ':'ЛЮК ОТКРЫТ'));
+   return;
+  }
+  if(bt===19&&Math.hypot(hit.x+.5-px,hit.z+.5-pz)<3){
+   const spawnKey='blocklandFirstSpawn_v2_'+(playerName||'player').toLowerCase();
+   const bedSpawn={x:hit.x+.5,z:hit.z+.5,y:hit.y+2.6};
+   try{localStorage.setItem(spawnKey,JSON.stringify(bedSpawn))}catch(e){}
+   message('🛏️ ТОЧКА ВОЗРОЖДЕНИЯ УСТАНОВЛЕНА');
+   if(!isNight())return;
+   worldClock=Math.floor(worldClock/180)*180+180;
+   playerHealth=Math.min(10,playerHealth+2);playerHunger=Math.max(playerHunger,6);
+   document.getElementById('healthIcons').textContent='♥ '.repeat(playerHealth).trim();
+   document.getElementById('foodIcons').textContent='🍗 '.repeat(playerHunger).trim();
+   message('🌅 ТЫ ПРОСПАЛ ДО УТРА');
+   return;
+  }
+ }
+ // Если не наведён специальный блок, попробуем взаимодействовать с кроватью рядом.
+ let bed=null;
+ for(let x=Math.floor(px)-2;x<=Math.floor(px)+2;x++)for(let z=Math.floor(pz)-2;z<=Math.floor(pz)+2;z++)for(let y=Math.floor(py)-2;y<=Math.floor(py)+1;y++)if(get(x,y,z)===19&&Math.hypot(x+.5-px,z+.5-pz)<2.5)bed={x,y,z};
+ if(bed){const spawnKey='blocklandFirstSpawn_v2_'+(playerName||'player').toLowerCase();try{localStorage.setItem(spawnKey,JSON.stringify({x:bed.x+.5,z:bed.z+.5,y:bed.y+2.6}))}catch(e){}message('🛏️ ТОЧКА ВОЗРОЖДЕНИЯ УСТАНОВЛЕНА');if(!isNight())return;worldClock=Math.floor(worldClock/180)*180+180;message('🌅 ТЫ ПРОСПАЛ ДО УТРА');return}
+ message('НАВЕДИСЬ НА ДВЕРЬ, ЛЮК ИЛИ КРОВАТЬ');
+}
 let lastMobAttack=0;
-function attackMob(){const now=performance.now();if(now-lastMobAttack<420)return;lastMobAttack=now;let best=null,bestDist=3.4;for(const m of mobs){const dx=m.x-px,dz=m.z-pz,dist=Math.hypot(dx,dz);if(dist>bestDist)continue;const facing=(-Math.sin(yaw)*dx+Math.cos(yaw)*dz)/(dist||1);if(facing<.15)continue;best=m;bestDist=dist}if(!best){message('МОБ СЛИШКОМ ДАЛЕКО');return}best.hp=(best.hp??(best.type==='zombie'?4:3))-(equipped.weapon==='sword'?3:1);if(best.hp<=0){const kind=best.type;mobs=mobs.filter(m=>m!==best);message(kind==='zombie'?'ЗОМБИ УБИТ':'МОБ УБИТ')}else message(best.type==='zombie'?'ЗОМБИ ПОЛУЧИЛ УРОН':'МОБ ПОЛУЧИЛ УРОН')}
+function attackMob(){const hit=targetBlock();if(hit){const bt=get(hit.x,hit.y,hit.z);if(bt===17||bt===18){const k=key(hit.x,hit.y,hit.z);if(openedBlocks.has(k))openedBlocks.delete(k);else openedBlocks.add(k);message(bt===17?'ДВЕРЬ ОТКРЫТА / ЗАКРЫТА':'ЛЮК ОТКРЫТ / ЗАКРЫТ');return}}const now=performance.now();if(now-lastMobAttack<420)return;lastMobAttack=now;let best=null,bestDist=3.4;for(const m of mobs){const dx=m.x-px,dz=m.z-pz,dist=Math.hypot(dx,dz);if(dist>bestDist)continue;const facing=(-Math.sin(yaw)*dx+Math.cos(yaw)*dz)/(dist||1);if(facing<.15)continue;best=m;bestDist=dist}if(!best){message('МОБ СЛИШКОМ ДАЛЕКО');return}best.hp=(best.hp??(best.type==='zombie'?4:3))-(equipped.weapon==='sword'?3:1);if(best.hp<=0){const kind=best.type;mobs=mobs.filter(m=>m!==best);mobLoot(kind);message(kind==='zombie'?'ЗОМБИ УБИТ':'МОБ УБИТ')}else message(best.type==='zombie'?'ЗОМБИ ПОЛУЧИЛ УРОН':'МОБ ПОЛУЧИЛ УРОН')}
 let miningTimer=null,miningElapsed=0,miningTarget='';
 function startMining(){
  if(!running||equipped.weapon==='sword'||miningTimer)return;
@@ -716,7 +1066,7 @@ function startMining(){
  },50);
 }
 function stopMining(){if(miningTimer){clearInterval(miningTimer);miningTimer=null}miningElapsed=0;miningTarget=''}
-function breakBlock(){let t=targetBlock();if(!t){message('НЕТ БЛОКА В ПРИЦЕЛЕ');return}if(t.y<=WORLD_MIN_Y)return;const mined=get(t.x,t.y,t.z);world.set(key(t.x,t.y,t.z),null);sendNet({type:'block',x:t.x,y:t.y,z:t.z,value:null});const loot=({0:'wood',1:'wood',2:'stone',3:'wood',4:'sand',5:'brick',6:'plank',7:'glass',8:'gold',9:'obsidian',10:'coal',11:'ironOre',12:'goldOre',13:'diamond'})[mined]||'stone';addItem(loot,1);blockCount++;document.getElementById('blocks').textContent=blockCount;message('БЛОК СЛОМАН: '+itemDefs[loot].n)}
+function breakBlock(){let t=targetBlock();if(!t){message('НЕТ БЛОКА В ПРИЦЕЛЕ');return}if(t.y<=WORLD_MIN_Y)return;const mined=get(t.x,t.y,t.z);if(mined===15){message('ВОДУ НЕЛЬЗЯ СЛОМАТЬ');return}world.set(key(t.x,t.y,t.z),null);openedBlocks.delete(key(t.x,t.y,t.z));sendNet({type:'block',x:t.x,y:t.y,z:t.z,value:null});const loot=({0:'dirt',1:'dirt',2:'stone',3:'wood',4:'sand',5:'brick',6:'plank',7:'glass',8:'gold',9:'obsidian',10:'coal',11:'ironOre',12:'goldOre',13:'diamond',16:'leaves',17:'door',18:'trapdoor',19:'bed',20:'workbench'})[mined]||'stone';addItem(loot,1);blockCount++;document.getElementById('blocks').textContent=blockCount;message('БЛОК СЛОМАН: '+itemDefs[loot].n)}
 function placeBlock(){
  const chosenItem=hotbarSlots[selected];
  if(!chosenItem){message('СНАЧАЛА ДОБАВЬ БЛОК В ХОТ-БАРЕ ЧЕРЕЗ ИНВЕНТАРЬ');return}
@@ -730,12 +1080,13 @@ function placeBlock(){
  const resource=chosenItem,blockType=placeableItems[chosenItem];
  inventory[resource]--;saveInventory();renderInventory('items');
  setBlock(x,y,z,blockType);sendNet({type:'block',x,y,z,value:blockType});
+ if(chosenItem==='bed'){setBlock(x,y,z+1,19);sendNet({type:'block',x,y,z:z+1,value:19});}else if(chosenItem==='door'){setBlock(x,y+1,z,17);sendNet({type:'block',x,y:y+1,z,value:17});}
  document.getElementById('blocks').textContent=blockCount;drawHotbar();message('БЛОК ПОСТАВЛЕН: '+types[blockType].name);
 }
 canvas.addEventListener('wheel',e=>choose((selected+(e.deltaY>0?1:8))%9));
 document.getElementById('viewToggle').onclick=()=>{cameraMode=cameraMode==='third'?'first':'third';localStorage.setItem('blocklandCameraMode',cameraMode);document.getElementById('viewToggle').textContent=cameraMode==='third'?'👁 3-е лицо':'👁 1-е лицо';message(cameraMode==='third'?'ВИД ОТ ТРЕТЬЕГО ЛИЦА':'ВИД ОТ ПЕРВОГО ЛИЦА')};
  document.getElementById('viewToggle').textContent=cameraMode==='third'?'👁 3-е лицо':'👁 1-е лицо';
-const breakBtn=document.getElementById('break');breakBtn.onclick=e=>e.preventDefault();breakBtn.addEventListener('pointerdown',e=>{e.preventDefault();startMining()});['pointerup','pointercancel','pointerleave'].forEach(ev=>breakBtn.addEventListener(ev,stopMining));document.getElementById('attack').onclick=attackMob;document.getElementById('place').onclick=placeBlock;document.getElementById('jump').onclick=()=>{if(onGround){vy=5.8;onGround=false}};
+const breakBtn=document.getElementById('break');breakBtn.onclick=e=>e.preventDefault();breakBtn.addEventListener('pointerdown',e=>{e.preventDefault();startMining()});['pointerup','pointercancel','pointerleave'].forEach(ev=>breakBtn.addEventListener(ev,stopMining));document.getElementById('attack').onclick=()=>{if(hotbarSlots[selected]==='fishingRod')castFishingRod();else if(hotbarSlots[selected]==='pistol')shootPistol();else if(hotbarSlots[selected]==='bow')shootBow();else attackMob()};document.getElementById('place').onclick=placeBlock;document.getElementById('interact').onclick=interact;
 
  // Touchscreen controls: virtual movement stick, drag-to-look, and action buttons.
  const mobileUI=document.getElementById('mobile'), stickBase=document.getElementById('stickBase'), stickKnob=document.getElementById('stickKnob');
@@ -835,15 +1186,18 @@ const breakBtn=document.getElementById('break');breakBtn.onclick=e=>e.preventDef
      }
    } catch(err) { message('ПОВЕРНИ ТЕЛЕФОН ВРУЧНУЮ'); }
  });
- document.getElementById('sprint').addEventListener('pointerdown',e=>{e.preventDefault();sprintTouch=true});
- ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.getElementById('sprint').addEventListener(ev,()=>sprintTouch=false));
+ const jumpButton=document.getElementById('jumpButton');
+jumpButton.addEventListener('pointerdown',e=>{e.preventDefault();tryPlayerJump()});
+jumpButton.addEventListener('click',e=>{e.preventDefault();tryPlayerJump()});
+document.getElementById('runButton').addEventListener('pointerdown',e=>{e.preventDefault();sprintTouch=true});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.getElementById('runButton').addEventListener(ev,()=>sprintTouch=false));
  document.addEventListener('contextmenu',e=>{if(isTouch())e.preventDefault()});
  document.addEventListener('touchmove',e=>{
     // Не блокируем жесты прокрутки, когда палец находится в инвентаре.
     if(running && !e.target.closest('#inventoryPanel')) e.preventDefault();
   },{passive:false});
-let prev=performance.now();
-function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){updateMobs(dt);updateDpadMovement();if(py<heightAt(Math.floor(px),Math.floor(pz))-2){py=heightAt(Math.floor(px),Math.floor(pz))+2.6;vy=0;onGround=true}let speed=(keys.ShiftLeft||keys.ShiftRight||sprintTouch)?7:4.2,forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)+touchForward,strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchStrafe;let l=Math.hypot(forward,strafe)||1;forward/=l;strafe/=l;
+let prev=performance.now(),lastRender=0;
+function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){updateSurvival(dt);updateMobs(dt);if(socket&&socket.readyState===WebSocket.OPEN&&now-lastNetSend>50){lastNetSend=now;sendNet({type:'move',x:px,y:py,z:pz,yaw,skin:currentSkin,name:playerName||'Игрок'});}updateDpadMovement();let speed=(keys.ShiftLeft||keys.ShiftRight||sprintTouch)?7:4.2,forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)+touchForward,strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchStrafe;let l=Math.hypot(forward,strafe)||1;forward/=l;strafe/=l;
  let nx=px+(-Math.sin(yaw)*forward+Math.cos(yaw)*strafe)*speed*dt,nz=pz+(Math.cos(yaw)*forward+Math.sin(yaw)*strafe)*speed*dt;
  const bodyBlocked=(x,z,eyeY=py)=>{
    const bx=Math.floor(x),bz=Math.floor(z);
@@ -875,8 +1229,10 @@ function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){upd
  }
  if(py<floor){py=floor;vy=0;onGround=true}
  else if(py>floor+0.08){onGround=false}
- }render();requestAnimationFrame(tick)}
+ }if(now-lastRender>=20){render();lastRender=now}requestAnimationFrame(tick)}
 function showMenu(){
+ // Возврат в меню только приостанавливает мир: инвентарь, хот-бар,
+ // здоровье, голод, время, мобов и поставленные/сломанные блоки сохраняем.
  running=false;document.body.classList.remove('game-running');dpadHeld.clear();touchForward=0;touchStrafe=0;stickId=null;lookId=null;
  if(document.pointerLockElement)document.exitPointerLock?.();
  document.getElementById('inventoryBtn').style.display='none';
@@ -888,7 +1244,7 @@ function showMenu(){
 function showOnlyMenu(id){['mainMenu','multiplayerMenu','skinsMenu','settingsMenu'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none')}
 document.getElementById('openSkins').onclick=()=>{showOnlyMenu('skinsMenu');document.querySelectorAll('.skin-choice').forEach(b=>b.classList.toggle('selected',b.dataset.skin===currentSkin))};
 document.getElementById('backFromSkins').onclick=()=>showOnlyMenu('mainMenu');
-document.querySelectorAll('.skin-choice').forEach(b=>b.onclick=()=>{currentSkin=b.dataset.skin;localStorage.setItem('blocklandSkin',currentSkin);document.querySelectorAll('.skin-choice').forEach(x=>x.classList.toggle('selected',x===b))});
+document.querySelectorAll('.skin-choice').forEach(b=>b.onclick=()=>{currentSkin=b.dataset.skin;localStorage.setItem('blocklandSkin',currentSkin);sendNet({type:'skin',skin:currentSkin});document.querySelectorAll('.skin-choice').forEach(x=>x.classList.toggle('selected',x===b))});
 document.getElementById('openSettings').onclick=()=>showOnlyMenu('settingsMenu');
 document.getElementById('backFromSettings').onclick=()=>showOnlyMenu('mainMenu');
 const sens=document.getElementById('sensitivity');sens.value=Math.round(lookSensitivity*100);document.getElementById('sensitivityValue').textContent=sens.value+'%';sens.oninput=()=>{lookSensitivity=Number(sens.value)/100;document.getElementById('sensitivityValue').textContent=sens.value+'%';localStorage.setItem('blocklandSensitivity',sens.value)};
@@ -896,12 +1252,26 @@ const coordsToggle=document.getElementById('showCoords'),crossToggle=document.ge
 document.getElementById('openMultiplayer').onclick=()=>{showOnlyMenu('multiplayerMenu')};
 document.getElementById('backToMenu').onclick=()=>{showOnlyMenu('mainMenu')};
 function beginGame(){
- // Always place the player on the actual surface, never inside underground blocks.
- px=0;pz=0;py=heightAt(0,0)+2.6;vy=0;onGround=true;
+ // Каждый новый вход начинает с пустым инвентарём и пустой панелью быстрого доступа.
+ inventory=Object.fromEntries(Object.keys(itemDefs).map(id=>[id,0]));
+ hotbarSlots.fill(null);selected=0;saveInventory();drawHotbar();renderInventory('items');
+ // Точка возрождения хранится отдельно и меняется при использовании кровати.
+ const spawnKey='blocklandFirstSpawn_v2_'+(playerName||'player').toLowerCase();
+ let savedSpawn=null;
+ try{savedSpawn=JSON.parse(localStorage.getItem(spawnKey)||'null')}catch(e){}
+ if(savedSpawn&&Number.isFinite(savedSpawn.x)&&Number.isFinite(savedSpawn.z)&&Number.isFinite(savedSpawn.y)){
+   px=savedSpawn.x;pz=savedSpawn.z;py=savedSpawn.y;
+ }else{
+   const sx=27,sz=11;px=sx+.5;pz=sz+.5;py=heightAt(sx,sz)+2.6;
+   try{localStorage.setItem(spawnKey,JSON.stringify({x:px,z:pz,y:py}))}catch(e){}
+ }
+ vy=0;onGround=true;
  running=true;document.body.classList.add('game-running');document.getElementById('inventoryBtn').style.display='block';
  document.getElementById('overlay').style.display='none';
  mobileUI.style.display='block';connectOnline();if(!isTouch())canvas.requestPointerLock?.();
 }
+// Не сохраняем прогресс между запусками: при закрытии вкладки текущая сессия очищается.
+addEventListener('pagehide',()=>{try{localStorage.removeItem('blocklandInventory')}catch(e){}});
 document.getElementById('returnMenuBtn').addEventListener('click',showMenu);
 document.getElementById('playerNick').value=playerName;
 document.getElementById('start').onclick=()=>{
@@ -916,3 +1286,9 @@ document.getElementById('start').onclick=()=>{
 requestAnimationFrame(tick);
 })();
 </script></body></html>
+<style id="requested-touch-button-positions">
+@media (max-width: 900px){
+ #actionButtons #inventoryBtn{position:fixed!important;left:auto!important;right:clamp(150px,17.3vw,245px)!important;top:auto!important;bottom:clamp(64px,12vw,112px)!important;transform:none!important;display:grid!important;place-items:center!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;z-index:25!important;border-radius:50%!important;background:#26364dcc!important;border:2px solid #ffffffa0!important;box-shadow:0 3px 0 #1119,inset 0 0 0 1px #fff3!important}
+ #actionButtons #jumpButton{position:fixed!important;left:auto!important;right:clamp(150px,17.3vw,245px)!important;top:auto!important;bottom:clamp(0px,calc(12vw - 6px),46px)!important;transform:none!important;display:grid!important;place-items:center!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;z-index:25!important;border-radius:50%!important;background:#c4f58dcc!important;color:#142019!important;border:2px solid #ffffffa0!important;box-shadow:0 3px 0 #1119,inset 0 0 0 1px #fff3!important;font-weight:900}
+}
+</style>
