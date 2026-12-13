@@ -1225,13 +1225,14 @@ function tick(now){let dt=Math.min(.04,(now-prev)/1000);prev=now;if(running){upd
  };
  tryMove(nx,pz,'x');
  tryMove(px,nz,'z');
+ let floor=-Infinity;
  if(creativeMode){
    vy=0;const vertical=(flyAscend||keys.Space?1:0)-(flyDescend||keys.ShiftLeft||keys.ShiftRight?1:0);
    py+=vertical*7*dt;onGround=false;
  }else{
    vy-=12*dt;py+=vy*dt;
    // Find the actual block directly beneath the player's feet.
-   let floor=-Infinity;const bx=Math.floor(px), bz=Math.floor(pz);
+   floor=-Infinity;const bx=Math.floor(px), bz=Math.floor(pz);
    for(let yy=Math.floor(py-1.6+0.001);yy>=Math.floor(py-12);yy--){if(solid(bx,yy,bz)){floor=yy+2.6;break}}
    if(py<floor){py=floor;vy=0;onGround=true}
  }
