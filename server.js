@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
 });
 const wss = new WebSocket.Server({ server, path: '/ws', maxPayload: 16 * 1024 });
 const players = new Map();
-const blocks = new Map(); // edits: key -> block type, null means dug out
+const blocks = new Map();
 const MAX_PLAYERS = 48;
 const send = (ws, obj) => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj)); };
 function broadcast(obj, except=null) { const data=JSON.stringify(obj); for(const client of wss.clients) if(client!==except && client.readyState===WebSocket.OPEN) client.send(data); }
@@ -29,6 +29,7 @@ wss.on('connection', (ws) => {
   const id = randomUUID().slice(0,8);
   const player = { id, name:'Игрок', x:0, y:4.6, z:0, yaw:0, pitch:0, lastMove:0 };
   players.set(id, player);
+  ws.playerId=id;
   let joined=false, lastChat=0;
   ws.on('message', raw => {
     let m; try { m=JSON.parse(raw.toString()); } catch { return; }
@@ -52,12 +53,44 @@ wss.on('connection', (ws) => {
     } else if(m.type==='chat') {
       const now=Date.now(); if(now-lastChat<500)return; lastChat=now;
       const text=String(m.text||'').replace(/[\r\n\0]/g,' ').trim().slice(0,180);
-      if(text)broadcast({type:'chat',name:player.name,text});
+      if(!text)return;
+      if(text.startsWith('/')) {
+        const admins=new Set(['geytupoipidofil','kirillpupas']);
+        if(!admins.has(player.name.toLowerCase())) {
+          send(ws,{type:'commandResult',text:'У тебя нет прав на команды.'});
+          return;
+        }
+        const parts=text.trim().split(/\s+/);
+        const command=parts[0].toLowerCase();
+        if(command==='/креатив') {
+          send(ws,{type:'commandResult',action:'creative',text:'Креатив включён: полёт и все ресурсы выданы.'});
+          return;
+        }
+        if(command==='/kill') {
+          const targetName=parts.slice(1).join(' ').trim();
+          if(!targetName) {
+            send(ws,{type:'commandResult',text:'Использование: /kill ник_игрока'});
+            return;
+          }
+          const target=Array.from(players.values()).find(p=>p.name.toLowerCase()===targetName.toLowerCase());
+          if(!target) {
+            send(ws,{type:'commandResult',text:'Игрок «'+targetName+'» не найден онлайн.'});
+            return;
+          }
+          const targetSocket=Array.from(wss.clients).find(client=>client.playerId===target.id);
+          if(targetSocket)send(targetSocket,{type:'playerHit',target:target.id,byName:player.name,kill:true});
+          send(ws,{type:'commandResult',text:'Игрок '+target.name+' убит.'});
+          broadcast({type:'chat',name:'Сервер',text:player.name+' убил игрока '+target.name+'.'});
+          return;
+        }
+        send(ws,{type:'commandResult',text:'Неизвестная команда. Доступно: /креатив, /kill ник'});
+        return;
+      }
+      broadcast({type:'chat',name:player.name,text});
     }
   });
   ws.on('close',()=>{players.delete(id);if(joined)broadcast({type:'playerLeave',id});});
   ws.on('error',()=>{});
 });
-// Send a compact authoritative snapshot of player positions at 10 updates/sec.
 setInterval(()=>{if(players.size)broadcast({type:'players',players:Array.from(players.values()).map(({id,name,x,y,z,yaw,pitch})=>({id,name,x,y,z,yaw,pitch}))});},100);
 server.listen(PORT,HOST,()=>console.log(`BLOCKLAND Online running on port ${PORT}`));
